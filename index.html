@@ -460,7 +460,7 @@ let authPronto=!EXIGE_LOGIN,authFalhou=false;
 function vPortao(){
   if(authFalhou)return `<div class="card"><div class="kicker">Não foi possível carregar o login</div><p class="mut" style="margin:0">Verifique a conexão e recarregue a página.</p></div>`;
   if(!authPronto)return `<div class="card"><p class="mut" style="margin:0">Carregando…</p></div>`;
-  return `<section class="hero"><h2>Entre para estudar</h2><p class="mut" style="margin:4px 0 0">O guia é restrito a quem tem acesso. Digite seu e-mail e toque no link que chegar; não há senha.</p></section><div class="card"><form id="flogin"><input type="email" id="email" required placeholder="seu@email.com" autocomplete="email"><div class="row" style="margin-top:12px"><button class="btn p" type="submit" style="width:100%">Enviar link de acesso</button></div></form><p class="mut" id="lmsg" style="margin-bottom:0"></p></div><p class="note" style="text-align:left">Guardamos só o seu e-mail e o seu progresso de estudo, usados para sincronizar o app entre aparelhos.</p>`;
+  return `<section class="hero"><h2>Entre para estudar</h2><p class="mut" style="margin:4px 0 0">O guia é restrito a quem tem acesso. Digite seu e-mail e use o link ou o código que chegar; não há senha. Você continua conectado neste aparelho.</p></section><div class="card"><form id="flogin"><input type="email" id="email" required placeholder="seu@email.com" autocomplete="email"><div class="row" style="margin-top:12px"><button class="btn p" type="submit" style="width:100%">Enviar link de acesso</button></div></form><p class="mut" id="lmsg" style="margin-bottom:0"></p></div><p class="note" style="text-align:left">Guardamos só o seu e-mail e o seu progresso de estudo, usados para sincronizar o app entre aparelhos.</p>`;
 }
 function render(){
   if(EXIGE_LOGIN&&!usuario){
@@ -522,7 +522,11 @@ async function entrar(ev){
   ev.preventDefault();if(!sb)return;const email=$('#email').value.trim(),msg=$('#lmsg');if(!email)return;
   msg.textContent='Enviando…';
   const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
-  msg.textContent=error?'Não consegui enviar: '+error.message:'Pronto. Abra o link que chegou no seu e-mail neste mesmo aparelho.';
+  if(error){msg.textContent='Não consegui enviar: '+error.message;return}
+  msg.innerHTML=`Enviamos um e-mail para <b>${esc(email)}</b>. Toque no link ou digite aqui o código que veio nele.<form id="fcod" style="margin-top:10px"><input id="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Código do e-mail" style="width:100%;font:22px var(--txt);letter-spacing:.2em;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)"><div class="row" style="margin-top:10px"><button class="btn p" type="submit" style="width:100%">Entrar</button></div></form><span id="cmsg"></span>`;
+  $('#fcod').onsubmit=async e=>{e.preventDefault();const token=$('#cod').value.replace(/\D/g,''),cm=$('#cmsg');if(token.length<6){cm.textContent='Digite o código completo.';return}
+    cm.textContent='Verificando…';const {error:er}=await sb.auth.verifyOtp({email,token,type:'email'});
+    cm.textContent=er?'Código inválido ou expirado. Peça um novo link.':''};
 }
 async function sair(){await push();await sb.auth.signOut();usuario=null;syncMsg='';estado=estadoVazio();try{localStorage.removeItem(CHAVE)}catch(e){}view='hoje';render()}
 
