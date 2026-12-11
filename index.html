@@ -108,7 +108,8 @@ input[type=email]{width:100%;font:17px var(--txt);padding:12px 14px;border:1px s
 .exp{margin-top:10px;font-size:16px;padding:12px 14px;border-left:3px solid var(--b);background:var(--soft);border-radius:0 10px 10px 0}
 .day{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
 .day:last-child{border-bottom:0}
-.day .d{min-width:66px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.abre{border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.day .d{min-width:34px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
 .day .t{flex:1;font-size:15.5px}
 .day.today{background:var(--soft);margin:0 -12px;padding:11px 12px;border-radius:10px}
 .day.done .t{color:var(--mut)}
@@ -396,13 +397,10 @@ function vHoje(){
   let h='';
   if(aberta)h+=`<div class="row" style="margin:0 0 10px"><button class="btn" data-fechar="1">Voltar para a sessão atual</button></div>`;
   if(!Object.keys(estado.feitos).length&&!aberta)h+=`<div class="card"><div class="kicker">Bem-vindo</div><p style="margin:6px 0">O guia começa pela anatomia (fase 0) e segue o Osborn capítulo a capítulo. Se você já leu uma parte, marque as sessões no <b>Cronograma</b>, e o app abre a próxima.</p>${sb&&!usuario?'<p class="mut" style="margin:0">Entre na aba <b>Conta</b> para salvar o progresso na nuvem.</p>':''}</div>`;
-  if(d.data<hj&&!feito(d.data))h+=`<div class="note" style="margin:0 0 10px">Sessão prevista para ${fmt(d.data)}</div>`;
-  if(d.data>hj)h+=`<div class="note" style="margin:0 0 10px">Sessão adiantada, prevista para ${fmt(d.data)}</div>`;
-  const dataLonga=new Date(d.data+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
-  h+=`<section class="hero"><div class="quando"><span class="tipo ${TCLS[d.tipo]||'l'}">${TNOME[d.tipo]||'Sessão'}</span><span>Sessão ${d.n} de ${DIAS.filter(x=>x.tipo!=='folga').length}, ${esc(dataLonga)}</span></div><h2>${esc(d.titulo.replace(/^Cap\. \d+ — /,''))}</h2>`;
+  h+=`<section class="hero"><div class="quando"><span class="tipo ${TCLS[d.tipo]||'l'}">${TNOME[d.tipo]||'Sessão'}</span><span>Sessão ${d.n} de ${DIAS.filter(x=>x.tipo!=='folga').length}</span></div><h2>${esc(d.titulo.replace(/^Cap\. \d+ — /,''))}</h2>`;
   if(d.parte)h+=`<div class="parte">${esc(d.parte)}</div>`;
   if(d.paginas)h+=`<div class="ler"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><div><b>${/^p\./.test(d.paginas)?'Osborn, '+esc(d.paginas):esc(d.paginas)}</b><span>${d.caps&&d.caps.length?'Capítulo '+d.caps.join(' e ')+(s&&s.tempo?', ':''):''}${s&&s.tempo?esc(s.tempo.replace(/\s*\(.*\)/,'')):''}</span></div></div>`;
-  if(!s){h+=`<p class="mut" style="margin-top:14px">${DISP.has(d.data)?'Carregando…':'Esta sessão ainda não foi publicada. As sessões novas saem toda noite, de segunda a sexta.'}</p></section>`;return h+revResumo()}
+  if(!s){h+=`<p class="mut" style="margin-top:14px">${DISP.has(d.data)?'Carregando…':'O conteúdo desta sessão ainda está sendo preparado. Enquanto isso, você já pode ler o trecho do livro acima.'}</p></section>`;return h+revResumo()}
   h+=`</section>`;
   if(s.podcast&&Array.isArray(s.podcast.falas)&&s.podcast.falas.length)h+=podHTML(d.data,s.podcast);
   if(s.resumo)h+=`<div class="card resumo"><div class="kicker">Resumo</div>${md(s.resumo)}</div>`;
@@ -427,14 +425,13 @@ function vRevisao(){
 function vCronograma(){
   let out='',parte='';const atual=sessaoDoDia().data;
   for(const d of DIAS){
-    const p=d.tipo==='folga'?'':d.parte||'';
+    if(d.tipo==='folga')continue;
+    const p=d.parte||'';
     if(p&&p!==parte){parte=p;out+=`<h3>${esc(p)}</h3>`}
-    if(d.tipo==='folga'){out+=`<div class="day"><div class="d">${fmt(d.data)}</div><div class="t"><span class="pill">Semana de folga</span></div></div>`;continue}
     const cls=['day'];if(d.data===atual)cls.push('today');if(feito(d.data))cls.push('done');
-    out+=`<div class="${cls.join(' ')}" ${d.data===atual?'id="hojeRow"':''}><input type="checkbox" class="chk" data-chk="${d.data}" ${feito(d.data)?'checked':''} aria-label="Concluído"><div class="d">${fmt(d.data)}</div><div class="t">${d.tipo==='revisao'?'<span class="pill r">Revisão</span> ':''}${esc(d.titulo)}${d.paginas?` <span class="mut">· ${esc(d.paginas)}</span>`:''}${DISP.has(d.data)?` <button class="btn" style="padding:3px 10px;font-size:12px" data-abrir="${d.data}">Abrir</button>`:''}</div></div>`;
+    out+=`<div class="${cls.join(' ')}" ${d.data===atual?'id="hojeRow"':''}><input type="checkbox" class="chk" data-chk="${d.data}" ${feito(d.data)?'checked':''} aria-label="Concluída"><div class="d">${d.n}</div><button class="t abre" data-abrir="${d.data}">${d.tipo==='revisao'?'<span class="pill r">Revisão</span> ':''}${esc(d.titulo)}${d.paginas?`<span class="mut"> ${esc(d.paginas)}</span>`:''}${DISP.has(d.data)?'':'<span class="mut"> (em preparação)</span>'}</button></div>`;
   }
-  const ult=DIAS[DIAS.length-1];
-  return `<div class="card"><div class="row" style="justify-content:space-between"><div class="kicker" style="margin:0">${DIAS.filter(x=>x.tipo!=='folga').length} sessões até ${new Date(ult.data+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})}</div><button class="btn" id="irHoje">Ir para a atual</button></div><p class="mut">As datas são uma sugestão de ritmo. Marque o que já estudou; a aba Hoje abre sempre a primeira sessão não concluída.</p>${out}</div>`;
+  return `<div class="card"><div class="row" style="justify-content:space-between"><div class="kicker" style="margin:0">${DIAS.filter(x=>x.tipo!=='folga').length} sessões</div><button class="btn" id="irHoje">Ir para a atual</button></div><p class="mut">Estude no seu ritmo. Toque numa sessão para abrir; marque as que já estudou, e a aba Hoje abre sempre a primeira não concluída.</p>${out}</div>`;
 }
 function vProgresso(){
   const tot=DIAS.filter(x=>x.tipo!=='folga').length,f=DIAS.filter(x=>x.tipo!=='folga'&&feito(x.data)).length;
