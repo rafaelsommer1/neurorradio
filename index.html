@@ -455,7 +455,20 @@ function vConta(){
 }
 const TCLS={anatomia:'a',leitura:'l',revisao:'r'},TNOME={anatomia:'Anatomia',leitura:'Leitura',revisao:'Revisão'};
 function fatiasHTML(){const cur=sessaoDoDia().data;return DIAS.filter(d=>d.tipo!=='folga').map(d=>`<i class="${TCLS[d.tipo]||'l'}${feito(d.data)?' f':''}${d.data===cur?' cur':''}"></i>`).join('')}
+const EXIGE_LOGIN=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
+let authPronto=!EXIGE_LOGIN,authFalhou=false;
+function vPortao(){
+  if(authFalhou)return `<div class="card"><div class="kicker">Não foi possível carregar o login</div><p class="mut" style="margin:0">Verifique a conexão e recarregue a página.</p></div>`;
+  if(!authPronto)return `<div class="card"><p class="mut" style="margin:0">Carregando…</p></div>`;
+  return `<section class="hero"><h2>Entre para estudar</h2><p class="mut" style="margin:4px 0 0">O guia é restrito a quem tem acesso. Digite seu e-mail e toque no link que chegar; não há senha.</p></section><div class="card"><form id="flogin"><input type="email" id="email" required placeholder="seu@email.com" autocomplete="email"><div class="row" style="margin-top:12px"><button class="btn p" type="submit" style="width:100%">Enviar link de acesso</button></div></form><p class="mut" id="lmsg" style="margin-bottom:0"></p></div><p class="note" style="text-align:left">Guardamos só o seu e-mail e o seu progresso de estudo, usados para sincronizar o app entre aparelhos.</p>`;
+}
 function render(){
+  if(EXIGE_LOGIN&&!usuario){
+    document.getElementById('nav').hidden=true;document.querySelector('.fatias').hidden=true;document.querySelector('.legenda').hidden=true;
+    $('#sub').textContent='Guia de estudo do Osborn Encéfalo';
+    $('#main').innerHTML=vPortao();const fl=$('#flogin');if(fl)fl.onsubmit=entrar;return;
+  }
+  document.getElementById('nav').hidden=false;document.querySelector('.fatias').hidden=false;document.querySelector('.legenda').hidden=false;
   if(!DIAS.length)return;
   const y=window.scrollY;
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
@@ -506,12 +519,12 @@ function importar(e){
   f.text().then(t=>{const j=JSON.parse(t);if(!j||j.app!=='neurorradio')throw 0;estado=mescla(estado,j.estado);persist();aviso('Progresso importado.');render()}).catch(()=>aviso('Arquivo inválido.'));
 }
 async function entrar(ev){
-  ev.preventDefault();const email=$('#email').value.trim(),msg=$('#lmsg');if(!email)return;
+  ev.preventDefault();if(!sb)return;const email=$('#email').value.trim(),msg=$('#lmsg');if(!email)return;
   msg.textContent='Enviando…';
   const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
   msg.textContent=error?'Não consegui enviar: '+error.message:'Pronto. Abra o link que chegou no seu e-mail neste mesmo aparelho.';
 }
-async function sair(){await sb.auth.signOut();usuario=null;syncMsg='';render()}
+async function sair(){await push();await sb.auth.signOut();usuario=null;syncMsg='';estado=estadoVazio();try{localStorage.removeItem(CHAVE)}catch(e){}view='hoje';render()}
 
 // ---------- Início ----------
 (async()=>{
@@ -525,12 +538,12 @@ async function sair(){await sb.auth.signOut();usuario=null;syncMsg='';render()}
   }catch(e){$('#main').innerHTML='<div class="card"><p>Não consegui carregar os dados. Verifique a conexão e recarregue a página.</p></div>';return}
   if(CFG.supabaseUrl&&CFG.supabaseAnonKey){
     try{
-      await new Promise((ok,err)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=ok;s.onerror=err;document.head.appendChild(s)});
+      await new Promise((ok,err)=>{const s=document.createElement('script');s.src='vendor/supabase.js';s.onload=ok;s.onerror=err;document.head.appendChild(s)});
       sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
       const {data}=await sb.auth.getSession();usuario=data.session&&data.session.user||null;
       sb.auth.onAuthStateChange((_ev,sess)=>{const u=sess&&sess.user||null;const novo=u&&(!usuario||u.id!==usuario.id);usuario=u;if(novo)pull();else render()});
-      if(usuario)pull();else render();
-    }catch(e){sb=null;render()}
+      authPronto=true;if(usuario)pull();else render();
+    }catch(e){sb=null;authFalhou=true;render()}
   }
 })();
 </script>
