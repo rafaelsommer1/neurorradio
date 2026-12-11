@@ -133,6 +133,15 @@ select.btn{padding:10px 10px}
 .pod .row{gap:6px;flex-wrap:nowrap}.pod .row .btn{min-width:44px;padding:10px 12px;white-space:nowrap}.pod .row .btn.p{flex:1}.pod select.btn{flex:0 0 72px;width:72px;padding:10px 6px}
 audio{width:100%;margin:2px 0 8px}
 .concluir{display:block;width:100%;padding:15px;font-size:16px}
+.cbrq{padding:12px 0;border-top:1px solid var(--line)}
+.cbrq:first-of-type{border-top:0}
+.cbrt a{color:var(--b);font-weight:700;text-decoration:none}
+.cbra{margin-top:8px;gap:6px}
+.btn.mini{padding:6px 12px;font-size:14px}
+.gab{font-weight:700;margin-right:4px}.gab small{font-weight:400;color:var(--mut)}
+.capd{border-top:1px solid var(--line);padding:10px 0}
+.capd summary{color:var(--ink);font:650 16px/1.35 var(--disp)}
+.capd[open] summary{margin-bottom:4px}
 #aviso{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-size:15px;z-index:9;max-width:90vw}
 @media (max-width:560px){.capbar .n{min-width:0}.stat b{font-size:22px}h2{font-size:26px}}
 @media (min-width:760px){nav{top:auto}}
@@ -161,7 +170,7 @@ audio{width:100%;margin:2px 0 8px}
 'use strict';
 const CFG=window.NEURO_CONFIG||{};
 const VERSAO_DADOS=Math.floor(Date.now()/1800000); // evita cache antigo dos JSON (muda a cada 30 min)
-let DIAS=[],CAPS=[],DISP=new Set(),AUDIO={};
+let DIAS=[],CAPS=[],DISP=new Set(),AUDIO={},CBR=null,ULTCAP={};const cbrVer=new Set();
 const cache={},carregando={};
 const MAXREV=15;
 let view=(location.hash||'').slice(1)||'hoje';
@@ -198,17 +207,18 @@ function urlSegura(u){try{const x=new URL(u,location.href);return x.protocol==='
 
 // ---------- Estado (progresso) ----------
 const CHAVE='neurorradio:estado:v1';
-function estadoVazio(){return {feitos:{},srs:{}}}
+function estadoVazio(){return {feitos:{},srs:{},cbr:{}}}
 function normaliza(e){
   const o=estadoVazio();if(!e||typeof e!=='object')return o;
   for(const [k,v] of Object.entries(e.feitos||{})){o.feitos[k]=typeof v==='object'&&v?{v:!!v.v,t:+v.t||0}:{v:!!v,t:0}}
   for(const [k,v] of Object.entries(e.srs||{})){if(v&&typeof v==='object')o.srs[k]={...v,t:+v.t||0}}
+  for(const [k,v] of Object.entries(e.cbr||{})){if(v&&typeof v==='object')o.cbr[k]={ok:!!v.ok,t:+v.t||0}}
   return o;
 }
 let estado=(()=>{try{return normaliza(JSON.parse(localStorage.getItem(CHAVE)))}catch(e){return estadoVazio()}})();
 function mescla(a,b){
   a=normaliza(a);b=normaliza(b);const o=estadoVazio();
-  for(const tipo of ['feitos','srs']){const ks=new Set([...Object.keys(a[tipo]),...Object.keys(b[tipo])]);
+  for(const tipo of ['feitos','srs','cbr']){const ks=new Set([...Object.keys(a[tipo]),...Object.keys(b[tipo])]);
     for(const k of ks){const x=a[tipo][k],y=b[tipo][k];o[tipo][k]=!x?y:!y?x:((y.t||0)>(x.t||0)?y:x)}}
   return o;
 }
@@ -351,6 +361,33 @@ function podCmd(cmd){
   else if(cmd==='next'||cmd==='prev'){const base=mine&&POD.line>=0?POD.line:0;podTocar(d,base+(cmd==='next'?1:-1))}
 }
 
+// ---------- Questões do CBR ----------
+const cbrKey=q=>q.p+'-'+q.n;
+function cbrItem(q){
+  const pr=CBR.provas[q.p]||{},k=cbrKey(q),r=estado.cbr[k],ver=cbrVer.has(k)||!!r,u=urlSegura(pr.url||'');
+  let h=`<div class="cbrq"><div class="cbrt">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(pr.nome)}, questão ${q.n}</a>`:esc(pr.nome)+', questão '+q.n}</div><div class="mut">${esc(q.tema)}</div><div class="row cbra">`;
+  if(!ver)h+=`<button class="btn mini" data-cbrg="${esc(k)}">Ver gabarito</button>`;
+  else h+=`<span class="gab">${q.g==='anulada'?'Questão anulada':'Gabarito '+esc(q.g)}${pr.obs?' <small>('+esc(pr.obs)+')</small>':''}</span>`;
+  if(q.g!=='anulada')h+=`<button class="btn mini ${r&&r.ok?'ok':''}" data-cbr="${esc(k)}" data-ok="1">Acertei</button><button class="btn mini ${r&&!r.ok?'bad':''}" data-cbr="${esc(k)}" data-ok="0">Errei</button>`;
+  return h+'</div></div>';
+}
+function cbrDoCap(c){return CBR?CBR.questoes.filter(q=>q.cap===c):[]}
+function cbrBloco(caps){
+  if(!CBR)return '';
+  const qs=caps.flatMap(cbrDoCap);if(!qs.length)return '';
+  const nomes=caps.map(c=>{const x=CAPS.find(y=>y.n===c);return x?x.n+'. '+x.titulo:''}).join('; ');
+  return `<div class="card"><div class="kicker">Questões do CBR sobre o capítulo</div><p class="mut" style="margin-top:-4px">Fechando ${esc(nomes)}. Cada link abre a prova oficial no site do CBR; procure a questão pelo número.</p>${qs.map(cbrItem).join('')}</div>`;
+}
+function vCbrBanco(){
+  if(!CBR)return '';
+  const grupos=CAPS.map(c=>[c,cbrDoCap(c.n)]).filter(([,q])=>q.length);
+  const fora=cbrDoCap(0),feitas=Object.keys(estado.cbr).length;
+  let h=`<div class="card"><div class="kicker">Banco de questões do CBR</div><p class="mut" style="margin-top:-4px">${CBR.questoes.length} questões das provas de neurorradiologia diagnóstica (2018, 2019 e 2022) e da parte de neuro das provas de título (2024 e 2025), organizadas pelos capítulos do Osborn. Você já marcou ${feitas}.</p>`;
+  h+=grupos.map(([c,q])=>{const n=q.filter(x=>estado.cbr[cbrKey(x)]).length;return `<details class="capd"><summary>${c.n}. ${esc(c.titulo)} <span class="mut">${n}/${q.length}</span></summary>${q.map(cbrItem).join('')}</details>`}).join('');
+  if(fora.length)h+=`<details class="capd"><summary>Fora do Osborn Encéfalo: coluna, cabeça e pescoço <span class="mut">${fora.filter(x=>estado.cbr[cbrKey(x)]).length}/${fora.length}</span></summary>${fora.map(cbrItem).join('')}</details>`;
+  return h+`<p class="note" style="text-align:left;margin-top:12px">As questões pertencem ao CBR e ficam no site dele; aqui está só o índice por tema e o gabarito oficial. Confira sempre a prova e o gabarito originais.</p></div>`;
+}
+
 // ---------- Telas ----------
 function vHoje(){
   const d=(aberta&&DIAS.find(x=>x.data===aberta))||sessaoDoDia(),hj=hojeISO();
@@ -374,6 +411,7 @@ function vHoje(){
   if(s.atualizacoes)h+=`<div class="card resumo"><div class="kicker">O que mudou desde o livro</div>${md(s.atualizacoes)}</div>`;
   const qs=s.questoes||[];
   if(qs.length)h+=`<div class="card"><div class="kicker">Questões do dia <span class="mut">(${qs.length})</span></div>${qs.map(q=>questaoHTML(q,'dia')).join('')}</div>`;
+  if(d.tipo==='leitura')h+=cbrBloco((d.caps||[]).filter(c=>ULTCAP[c]===d.data));
   if(s.referencias)h+=`<div class="card"><details><summary>Referências</summary><div class="resumo" style="margin-top:8px">${md(s.referencias)}</div></details></div>`;
   h+=revResumo();
   h+=`<div class="row" style="justify-content:center"><button class="btn concluir ${feito(d.data)?'':'p'}" data-feito="${d.data}">${feito(d.data)?'✓ Sessão concluída (desfazer)':'Concluir sessão'}</button></div>`;
@@ -382,9 +420,9 @@ function vHoje(){
 function revResumo(){const n=nDevidas();return n?`<div class="card"><div class="row" style="justify-content:space-between"><div><div class="kicker" style="margin-bottom:2px">Revisão espaçada</div><div class="mut">${n} ${n===1?'questão volta':'questões voltam'} hoje</div></div><button class="btn p" data-go="revisao">Revisar</button></div></div>`:''}
 function vRevisao(){
   const qs=devidas();
-  if(!nDevidas()&&!qs.length)return `<div class="card"><h2>Nada para revisar hoje</h2><p class="mut">As questões que você responde voltam aqui em intervalos crescentes; as que você erra voltam no dia seguinte.</p></div>`;
-  if(!qs.length)return `<div class="card"><p class="mut">Carregando questões…</p></div>`;
-  return `<div class="card"><div class="kicker">Revisão espaçada <span class="mut">(${qs.length})</span></div>${qs.map(q=>questaoHTML(q,'rev')).join('')}</div>`;
+  if(!nDevidas()&&!qs.length)return `<div class="card"><div class="kicker">Nada para revisar hoje</div><p class="mut" style="margin:0">As questões que você responde voltam aqui em intervalos crescentes; as que você erra voltam no dia seguinte.</p></div>`+vCbrBanco();
+  if(!qs.length)return `<div class="card"><p class="mut">Carregando questões…</p></div>`+vCbrBanco();
+  return `<div class="card"><div class="kicker">Revisão espaçada <span class="mut">(${qs.length})</span></div>${qs.map(q=>questaoHTML(q,'rev')).join('')}</div>`+vCbrBanco();
 }
 function vCronograma(){
   let out='',parte='';const atual=sessaoDoDia().data;
@@ -406,6 +444,7 @@ function vProgresso(){
   for(const [id,s] of Object.entries(estado.srs)){const q=questao(id);const cap=(q&&q.cap)||s.cap;if(!cap)continue;const c=porCap[cap]||(porCap[cap]={a:0,e:0});c.a+=s.acertos||0;c.e+=s.erros||0}
   const linhas=CAPS.filter(c=>porCap[c.n]&&(porCap[c.n].a+porCap[c.n].e)).map(c=>{const x=porCap[c.n],p=Math.round(100*x.a/(x.a+x.e));return `<div class="capbar"><div class="n">${c.n}. ${esc(c.titulo)}</div><div class="b"><i style="width:${p}%"></i></div><b style="min-width:38px;text-align:right">${p}%</b></div>`}).join('');
   h+=`<div class="card"><div class="kicker">Acerto por capítulo</div>${linhas||'<p class="mut">Aparece depois das primeiras questões respondidas.</p>'}</div>`;
+  if(CBR){const v=Object.values(estado.cbr),ok=v.filter(x=>x.ok).length;h+=`<div class="card"><div class="kicker">Questões do CBR</div><p style="margin:0">${v.length?`${v.length} de ${CBR.questoes.length} feitas, ${Math.round(100*ok/v.length)}% de acerto.`:`Nenhuma marcada ainda. O banco fica na aba Revisão.`}</p></div>`}
   h+=`<div class="card"><div class="kicker">Cópia do progresso</div><p class="mut">Para levar o progresso para outro aparelho sem login, ou guardar uma cópia.</p><div class="row"><button class="btn" data-exp="1">Exportar</button><label class="btn">Importar<input type="file" accept="application/json" id="imp" hidden></label></div></div>`;
   return h;
 }
@@ -448,6 +487,8 @@ document.addEventListener('click',e=>{
   else if(t.dataset.abrir){aberta=t.dataset.abrir;go('hoje')}
   else if(t.dataset.fechar){aberta=null;go('hoje')}
   else if(t.dataset.chk)marcarFeito(t.dataset.chk,t.checked);
+  else if(t.dataset.cbrg){cbrVer.add(t.dataset.cbrg);render()}
+  else if(t.dataset.cbr){const k=t.dataset.cbr,ok=t.dataset.ok==='1',r=estado.cbr[k];if(!(r&&r.ok===ok))estado.cbr[k]={ok,t:Date.now()};cbrVer.add(k);persist();render()}
   else if(t.dataset.exp)exportar();
   else if(t.dataset.sync)pull();
   else if(t.dataset.sair)sair();
@@ -478,6 +519,8 @@ async function sair(){await sb.auth.signOut();usuario=null;syncMsg='';render()}
     const [plano,indice]=await Promise.all([getJSON('data/plano.json'),getJSON('data/indice.json')]);
     DIAS=plano.dias;CAPS=plano.capitulos;DISP=new Set(indice.datas||[]);
     try{AUDIO=await getJSON('data/audio.json')}catch(e){AUDIO={}}
+    try{CBR=await getJSON('data/cbr.json')}catch(e){CBR=null}
+    for(const d of DIAS){if(d.tipo==='leitura')for(const c of d.caps||[])ULTCAP[c]=d.data}
     render();
   }catch(e){$('#main').innerHTML='<div class="card"><p>Não consegui carregar os dados. Verifique a conexão e recarregue a página.</p></div>';return}
   if(CFG.supabaseUrl&&CFG.supabaseAnonKey){

@@ -1,0 +1,1880 @@
+{
+"provas": {
+"n2018": {
+"nome": "Neurorradiologia Diagnóstica 2018",
+"url": "https://cbr.org.br/wp-content/uploads/2018/11/Neurorradiologia-Diagn%C3%B3stica_prova_maio_2018.pdf",
+"gab": "https://cbr.org.br/wp-content/uploads/2018/06/Neurorradiologia-Diagn%C3%B3stica-Revisado.pdf"
+},
+"n2019": {
+"nome": "Neurorradiologia Diagnóstica 2019",
+"url": "https://cbr.org.br/wp-content/uploads/2019/09/Prova-2019-1_Neurorradiologia-Diagn%C3%B3stica.pdf",
+"gab": "https://cbr.org.br/wp-content/uploads/2019/05/Neurorradiologia-Diagnostica-20-05-2019.pdf"
+},
+"n2022": {
+"nome": "Neurorradiologia Diagnóstica 2022",
+"url": "https://cbr.org.br/wp-content/uploads/2022/07/EXAME_CBR_NEURORRADIOLOGIA-DIAGNOSTICA-2022_Gabarito.pdf",
+"gab": "https://cbr.org.br/wp-content/uploads/2022/07/EXAME_CBR_NEURORRADIOLOGIA-DIAGNOSTICA-2022_Gabarito.pdf"
+},
+"t2024": {
+"nome": "Título de Especialista 2024 (teórico-prática)",
+"url": "https://cbr.org.br/wp-content/uploads/2024/07/Caderno-completo-RDDI-22_06_2024-COM-GABARITO-PRELIMINAR.pdf",
+"gab": "https://cbr.org.br/wp-content/uploads/2024/07/Caderno-completo-RDDI-22_06_2024-COM-GABARITO-PRELIMINAR.pdf",
+"obs": "gabarito preliminar"
+},
+"t2025": {
+"nome": "Título de Especialista 2025 (teórico-prática)",
+"url": "https://cbr.org.br/wp-content/uploads/2025/08/Radiologia-e-Diagnostico-por-Imagem_TP_COM-GABARITO.pdf",
+"gab": "https://cbr.org.br/wp-content/uploads/2025/08/Radiologia-e-Diagnostico-por-Imagem_TP_COM-GABARITO.pdf"
+}
+},
+"questoes": [
+{
+"p": "n2018",
+"n": 1,
+"cap": 17,
+"tema": "Sinal T2-FLAIR mismatch",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 2,
+"cap": 19,
+"tema": "Tumor glioneuronal leptomeníngeo difuso",
+"g": "B"
+},
+{
+"p": "n2018",
+"n": 3,
+"cap": 19,
+"tema": "Tumor neuronal multinodular e vacuolizante",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 4,
+"cap": 16,
+"tema": "Classificação OMS de 2016",
+"g": "E"
+},
+{
+"p": "n2018",
+"n": 5,
+"cap": 24,
+"tema": "Linfoma do sistema nervoso central",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 6,
+"cap": 16,
+"tema": "Tumores da fossa posterior",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 7,
+"cap": 16,
+"tema": "RM pós-operatória de tumores",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 8,
+"cap": 17,
+"tema": "Glioblastoma no adulto",
+"g": "B"
+},
+{
+"p": "n2018",
+"n": 9,
+"cap": 18,
+"tema": "Oligodendroglioma",
+"g": "anulada"
+},
+{
+"p": "n2018",
+"n": 10,
+"cap": 16,
+"tema": "Avaliação de resposta terapêutica",
+"g": "C"
+},
+{
+"p": "n2018",
+"n": 11,
+"cap": 15,
+"tema": "Disseminação no espaço na esclerose múltipla",
+"g": "B"
+},
+{
+"p": "n2018",
+"n": 12,
+"cap": 15,
+"tema": "Disseminação no tempo na esclerose múltipla",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 13,
+"cap": 15,
+"tema": "Diferenciais da esclerose múltipla",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 14,
+"cap": 15,
+"tema": "Lesões periventriculares em adulto jovem",
+"g": "C"
+},
+{
+"p": "n2018",
+"n": 15,
+"cap": 15,
+"tema": "Neurite óptica e mielite extensa",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 16,
+"cap": 15,
+"tema": "RM de medula nas desmielinizantes",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 17,
+"cap": 15,
+"tema": "Protocolo de RM na esclerose múltipla",
+"g": "E"
+},
+{
+"p": "n2018",
+"n": 18,
+"cap": 15,
+"tema": "Neuromielite óptica versus esclerose múltipla",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 19,
+"cap": 15,
+"tema": "ADEM recorrente na criança",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 20,
+"cap": 21,
+"tema": "Meduloblastoma",
+"g": "B"
+},
+{
+"p": "n2018",
+"n": 21,
+"cap": 18,
+"tema": "Ependimoma na criança",
+"g": "B"
+},
+{
+"p": "n2018",
+"n": 22,
+"cap": 17,
+"tema": "Glioma difuso da ponte",
+"g": "C"
+},
+{
+"p": "n2018",
+"n": 23,
+"cap": 21,
+"tema": "Tumor embrionário com rosetas multicamadas",
+"g": "B"
+},
+{
+"p": "n2018",
+"n": 24,
+"cap": 19,
+"tema": "Tumor desmoplásico infantil",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 25,
+"cap": 20,
+"tema": "Tumores da pineal e da região selar",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 26,
+"cap": 31,
+"tema": "Erros inatos com leucoencefalopatia",
+"g": "B"
+},
+{
+"p": "n2018",
+"n": 27,
+"cap": 37,
+"tema": "Tubulinopatias",
+"g": "C"
+},
+{
+"p": "n2018",
+"n": 28,
+"cap": 39,
+"tema": "Facomatoses",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 29,
+"cap": 30,
+"tema": "Encefalopatia de Wernicke",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 30,
+"cap": 30,
+"tema": "Wernicke com achados atípicos",
+"g": "E"
+},
+{
+"p": "n2018",
+"n": 31,
+"cap": 32,
+"tema": "Desmielinização osmótica",
+"g": "anulada"
+},
+{
+"p": "n2018",
+"n": 32,
+"cap": 32,
+"tema": "Encefalopatia hepática e kernicterus",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 33,
+"cap": 30,
+"tema": "Cocaína",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 34,
+"cap": 30,
+"tema": "Vigabatrina, metanol e tacrolimo",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 35,
+"cap": 30,
+"tema": "Neurotoxicidade do metotrexato",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 36,
+"cap": 30,
+"tema": "Drogas lícitas e ilícitas",
+"g": "C"
+},
+{
+"p": "n2018",
+"n": 37,
+"cap": 32,
+"tema": "Lesões tóxico-metabólicas da medula",
+"g": "B"
+},
+{
+"p": "n2018",
+"n": 38,
+"cap": 30,
+"tema": "Monóxido de carbono, metanol e tolueno",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 39,
+"cap": 6,
+"tema": "Escore PHASES",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 40,
+"cap": 7,
+"tema": "Fístulas arteriovenosas durais",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 41,
+"cap": 10,
+"tema": "Vasoconstrição cerebral reversível",
+"g": "E"
+},
+{
+"p": "n2018",
+"n": 42,
+"cap": 8,
+"tema": "Anatomia arterial intracraniana",
+"g": "E"
+},
+{
+"p": "n2018",
+"n": 43,
+"cap": 10,
+"tema": "AVC na criança após infecção viral",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 44,
+"cap": 10,
+"tema": "Midríase congênita e arteriopatia",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 45,
+"cap": 7,
+"tema": "Angiopatia proliferativa cerebral",
+"g": "C"
+},
+{
+"p": "n2018",
+"n": 46,
+"cap": 7,
+"tema": "Telangiectasia, anomalia venosa e cavernoma",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 47,
+"cap": 10,
+"tema": "Síndrome de Susac: quadro clínico",
+"g": "C"
+},
+{
+"p": "n2018",
+"n": 48,
+"cap": 10,
+"tema": "Síndrome de Susac: imagem",
+"g": "E"
+},
+{
+"p": "n2018",
+"n": 49,
+"cap": 37,
+"tema": "Síndrome de Aicardi",
+"g": "E"
+},
+{
+"p": "n2018",
+"n": 50,
+"cap": 20,
+"tema": "Lesões da glândula pineal",
+"g": "E"
+},
+{
+"p": "n2018",
+"n": 51,
+"cap": 25,
+"tema": "Doenças da hipófise",
+"g": "C"
+},
+{
+"p": "n2018",
+"n": 52,
+"cap": 0,
+"tema": "Órbita e globo ocular",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 53,
+"cap": 0,
+"tema": "Anatomia dos giros frontais",
+"g": "C"
+},
+{
+"p": "n2018",
+"n": 54,
+"cap": 0,
+"tema": "Tratos da substância branca",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 55,
+"cap": 39,
+"tema": "Síndromes neurocutâneas",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 56,
+"cap": 36,
+"tema": "Hipoplasia isolada do tronco",
+"g": "B"
+},
+{
+"p": "n2018",
+"n": 57,
+"cap": 10,
+"tema": "Vasculopatias",
+"g": "C"
+},
+{
+"p": "n2018",
+"n": 58,
+"cap": 12,
+"tema": "Meningoencefalites",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 59,
+"cap": 9,
+"tema": "Trombose venosa e terapia hormonal",
+"g": "anulada"
+},
+{
+"p": "n2018",
+"n": 60,
+"cap": 10,
+"tema": "Estreitamentos arteriais multifocais",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 61,
+"cap": 10,
+"tema": "Moyamoya na criança",
+"g": "C"
+},
+{
+"p": "n2018",
+"n": 62,
+"cap": 10,
+"tema": "Displasia fibromuscular",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 63,
+"cap": 10,
+"tema": "CADASIL",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 64,
+"cap": 15,
+"tema": "Neuro-Behçet",
+"g": "B"
+},
+{
+"p": "n2018",
+"n": 65,
+"cap": 7,
+"tema": "Angiopatia proliferativa versus MAV",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 66,
+"cap": 10,
+"tema": "Microangiopatias trombóticas",
+"g": "B"
+},
+{
+"p": "n2018",
+"n": 67,
+"cap": 6,
+"tema": "Aneurismas saculares",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 68,
+"cap": 8,
+"tema": "ASPECTS",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 69,
+"cap": 19,
+"tema": "Lesão cortical multicística temporal",
+"g": "C"
+},
+{
+"p": "n2018",
+"n": 70,
+"cap": 32,
+"tema": "Alterações após estado de mal epiléptico",
+"g": "B"
+},
+{
+"p": "n2018",
+"n": 71,
+"cap": 30,
+"tema": "Heroína inalada",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 72,
+"cap": 27,
+"tema": "Radionecrose versus recidiva de metástase",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 73,
+"cap": 30,
+"tema": "Intoxicação por monóxido de carbono",
+"g": "C"
+},
+{
+"p": "n2018",
+"n": 74,
+"cap": 32,
+"tema": "Gestante com crises e lesões parieto-occipitais",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 75,
+"cap": 32,
+"tema": "Lesões reversíveis do esplênio",
+"g": "C"
+},
+{
+"p": "n2018",
+"n": 76,
+"cap": 30,
+"tema": "Toxicidade da fludarabina",
+"g": "A"
+},
+{
+"p": "n2018",
+"n": 77,
+"cap": 30,
+"tema": "Efeitos da radioterapia",
+"g": "C"
+},
+{
+"p": "n2018",
+"n": 78,
+"cap": 29,
+"tema": "Doenças tóxico-metabólicas",
+"g": "B"
+},
+{
+"p": "n2018",
+"n": 79,
+"cap": 32,
+"tema": "Síndrome de encefalopatia posterior reversível",
+"g": "D"
+},
+{
+"p": "n2018",
+"n": 80,
+"cap": 32,
+"tema": "Encefalopatia urêmica",
+"g": "E"
+},
+{
+"p": "n2019",
+"n": 1,
+"cap": 2,
+"tema": "Trauma craniano por abuso",
+"g": "D"
+},
+{
+"p": "n2019",
+"n": 2,
+"cap": 0,
+"tema": "Tumores intramedulares na criança",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 3,
+"cap": 16,
+"tema": "Espectroscopia: NAA baixo e mio-inositol alto",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 4,
+"cap": 40,
+"tema": "Hemangioma facial e hipoplasia do vérmis",
+"g": "D"
+},
+{
+"p": "n2019",
+"n": 5,
+"cap": 7,
+"tema": "Fístulas arteriovenosas durais",
+"g": "D"
+},
+{
+"p": "n2019",
+"n": 6,
+"cap": 8,
+"tema": "Anatomia arterial intracraniana",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 7,
+"cap": 7,
+"tema": "Malformações capilares e vasos serpiginosos",
+"g": "E"
+},
+{
+"p": "n2019",
+"n": 8,
+"cap": 10,
+"tema": "RM de parede vascular",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 9,
+"cap": 7,
+"tema": "MAV extensa e angiopatia proliferativa",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 10,
+"cap": 15,
+"tema": "Oftalmoplegia internuclear",
+"g": "D"
+},
+{
+"p": "n2019",
+"n": 11,
+"cap": 2,
+"tema": "Lesão traumática do esplênio",
+"g": "E"
+},
+{
+"p": "n2019",
+"n": 12,
+"cap": 2,
+"tema": "Lesão vascular difusa",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 13,
+"cap": 2,
+"tema": "Trauma craniano neonatal",
+"g": "D"
+},
+{
+"p": "n2019",
+"n": 14,
+"cap": 2,
+"tema": "Trauma não acidental: métodos de imagem",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 15,
+"cap": 0,
+"tema": "Instabilidade vertebral",
+"g": "anulada"
+},
+{
+"p": "n2019",
+"n": 16,
+"cap": 30,
+"tema": "Metotrexato e centro semioval",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 17,
+"cap": 32,
+"tema": "Hipoglicemia",
+"g": "A"
+},
+{
+"p": "n2019",
+"n": 18,
+"cap": 30,
+"tema": "Deficiência de tiamina",
+"g": "D"
+},
+{
+"p": "n2019",
+"n": 19,
+"cap": 32,
+"tema": "Gestante hipertensa com lesões parieto-occipitais",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 20,
+"cap": 30,
+"tema": "Corpo caloso no alcoolista",
+"g": "D"
+},
+{
+"p": "n2019",
+"n": 21,
+"cap": 29,
+"tema": "Doenças tóxicas e metabólicas",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 22,
+"cap": 22,
+"tema": "Meningiomas",
+"g": "anulada"
+},
+{
+"p": "n2019",
+"n": 23,
+"cap": 16,
+"tema": "RM pós-operatória imediata de tumores",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 24,
+"cap": 17,
+"tema": "Antiangiogênicos: recidiva e necrose",
+"g": "A"
+},
+{
+"p": "n2019",
+"n": 25,
+"cap": 16,
+"tema": "Neoplasias infratentoriais",
+"g": "D"
+},
+{
+"p": "n2019",
+"n": 26,
+"cap": 17,
+"tema": "Astrocitoma pilocítico",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 27,
+"cap": 16,
+"tema": "Classificação OMS de 2016",
+"g": "anulada"
+},
+{
+"p": "n2019",
+"n": 28,
+"cap": 21,
+"tema": "Meduloblastoma e glioma H3 K27M",
+"g": "anulada"
+},
+{
+"p": "n2019",
+"n": 29,
+"cap": 17,
+"tema": "Glioblastoma: pseudoprogressão e MGMT",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 30,
+"cap": 17,
+"tema": "Gliomas: IDH e recidiva",
+"g": "D"
+},
+{
+"p": "n2019",
+"n": 31,
+"cap": 17,
+"tema": "Glioblastoma: prognóstico",
+"g": "anulada"
+},
+{
+"p": "n2019",
+"n": 32,
+"cap": 37,
+"tema": "Disgenesia do corpo caloso",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 33,
+"cap": 38,
+"tema": "Holoprosencefalia",
+"g": "E"
+},
+{
+"p": "n2019",
+"n": 34,
+"cap": 38,
+"tema": "Displasia septo-óptica",
+"g": "D"
+},
+{
+"p": "n2019",
+"n": 35,
+"cap": 37,
+"tema": "Malformações do desenvolvimento cortical",
+"g": "D"
+},
+{
+"p": "n2019",
+"n": 36,
+"cap": 37,
+"tema": "Malformações do desenvolvimento cortical (exceção)",
+"g": "A"
+},
+{
+"p": "n2019",
+"n": 37,
+"cap": 12,
+"tema": "Infecções virais e hipófise",
+"g": "E"
+},
+{
+"p": "n2019",
+"n": 38,
+"cap": 12,
+"tema": "Vírus Epstein-Barr no sistema nervoso",
+"g": "anulada"
+},
+{
+"p": "n2019",
+"n": 39,
+"cap": 13,
+"tema": "Infecções fúngicas",
+"g": "D"
+},
+{
+"p": "n2019",
+"n": 40,
+"cap": 37,
+"tema": "Disgenesia do corpo caloso em síndromes",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 41,
+"cap": 41,
+"tema": "Craniossinostoses",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 42,
+"cap": 12,
+"tema": "Calcificações, leucoencefalopatia e microcefalia",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 43,
+"cap": 0,
+"tema": "Níveis linfonodais cervicais",
+"g": "E"
+},
+{
+"p": "n2019",
+"n": 44,
+"cap": 0,
+"tema": "Cistos cervicais congênitos",
+"g": "A"
+},
+{
+"p": "n2019",
+"n": 45,
+"cap": 0,
+"tema": "Tumores cervicais",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 46,
+"cap": 32,
+"tema": "Hipóxia no recém-nascido a termo",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 47,
+"cap": 30,
+"tema": "Wernicke: tríade clássica",
+"g": "A"
+},
+{
+"p": "n2019",
+"n": 48,
+"cap": 30,
+"tema": "Wernicke e mielinólise extrapontina",
+"g": "E"
+},
+{
+"p": "n2019",
+"n": 49,
+"cap": 30,
+"tema": "Efeitos cerebrais de drogas",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 50,
+"cap": 29,
+"tema": "Distúrbios metabólicos",
+"g": "A"
+},
+{
+"p": "n2019",
+"n": 51,
+"cap": 32,
+"tema": "Lesões do corpo caloso",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 52,
+"cap": 21,
+"tema": "Meduloblastoma",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 53,
+"cap": 18,
+"tema": "Ependimoma na criança",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 54,
+"cap": 17,
+"tema": "Glioma difuso da ponte",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 55,
+"cap": 21,
+"tema": "Tumores embrionários",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 56,
+"cap": 19,
+"tema": "Tumor desmoplásico infantil",
+"g": "D"
+},
+{
+"p": "n2019",
+"n": 57,
+"cap": 20,
+"tema": "Tumores da pineal e da região selar",
+"g": "A"
+},
+{
+"p": "n2019",
+"n": 58,
+"cap": 31,
+"tema": "Erros inatos do metabolismo",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 59,
+"cap": 37,
+"tema": "Tubulinopatias",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 60,
+"cap": 39,
+"tema": "Facomatoses",
+"g": "D"
+},
+{
+"p": "n2019",
+"n": 61,
+"cap": 32,
+"tema": "Lesões vasculares e hipóxicas",
+"g": "A"
+},
+{
+"p": "n2019",
+"n": 62,
+"cap": 8,
+"tema": "Irrigação da cápsula interna",
+"g": "A"
+},
+{
+"p": "n2019",
+"n": 63,
+"cap": 8,
+"tema": "Artéria de Percheron",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 64,
+"cap": 0,
+"tema": "Artéria espinhal posterior",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 65,
+"cap": 9,
+"tema": "Veia petrosa superior",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 66,
+"cap": 8,
+"tema": "Anastomoses carótido-vertebrobasilares embrionárias",
+"g": "A"
+},
+{
+"p": "n2019",
+"n": 67,
+"cap": 8,
+"tema": "Artéria estapédia persistente",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 68,
+"cap": 0,
+"tema": "Irrigação dos paragangliomas",
+"g": "E"
+},
+{
+"p": "n2019",
+"n": 69,
+"cap": 17,
+"tema": "Astrocitoma pilocítico na criança",
+"g": "D"
+},
+{
+"p": "n2019",
+"n": 70,
+"cap": 21,
+"tema": "Subgrupos moleculares do meduloblastoma",
+"g": "A"
+},
+{
+"p": "n2019",
+"n": 71,
+"cap": 20,
+"tema": "Germinoma",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 72,
+"cap": 39,
+"tema": "Facomatoses",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 73,
+"cap": 31,
+"tema": "Acidúrias orgânicas",
+"g": "E"
+},
+{
+"p": "n2019",
+"n": 74,
+"cap": 0,
+"tema": "Anatomia da coluna",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 75,
+"cap": 0,
+"tema": "Anomalias congênitas da coluna",
+"g": "B"
+},
+{
+"p": "n2019",
+"n": 76,
+"cap": 0,
+"tema": "Doença degenerativa da coluna",
+"g": "E"
+},
+{
+"p": "n2019",
+"n": 77,
+"cap": 0,
+"tema": "Osteoma osteoide na coluna",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 78,
+"cap": 0,
+"tema": "Meningioma do canal vertebral",
+"g": "C"
+},
+{
+"p": "n2019",
+"n": 79,
+"cap": 0,
+"tema": "Fístula arteriovenosa dural espinhal",
+"g": "A"
+},
+{
+"p": "n2019",
+"n": 80,
+"cap": 0,
+"tema": "Fratura vertebral osteoporótica",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 1,
+"cap": 3,
+"tema": "Piora neurológica após craniotomia",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 2,
+"cap": 2,
+"tema": "Hematoma subdural crônico e epilepsia pós-traumática",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 3,
+"cap": 0,
+"tema": "Mielopatia após trauma vertebral",
+"g": "E"
+},
+{
+"p": "n2022",
+"n": 4,
+"cap": 32,
+"tema": "Restrição à difusão cortical e insular",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 5,
+"cap": 25,
+"tema": "Lesão suprasselar cística no adolescente",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 6,
+"cap": 12,
+"tema": "Arboviroses e sistema nervoso",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 7,
+"cap": 17,
+"tema": "Lesão frontal com perfusão aumentada",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 8,
+"cap": 13,
+"tema": "Infecções oportunistas na leucemia",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 9,
+"cap": 10,
+"tema": "Parede carotídea espessada com realce",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 10,
+"cap": 5,
+"tema": "Angiopatia amiloide e hemorragia lobar",
+"g": "B"
+},
+{
+"p": "n2022",
+"n": 11,
+"cap": 8,
+"tema": "Trombectomia e ASPECTS",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 12,
+"cap": 10,
+"tema": "Vasoconstrição cerebral reversível no puerpério",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 13,
+"cap": 33,
+"tema": "Parkinson e sinal da cauda de andorinha",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 14,
+"cap": 10,
+"tema": "Doença de pequenos vasos e demência vascular",
+"g": "B"
+},
+{
+"p": "n2022",
+"n": 15,
+"cap": 33,
+"tema": "Afasia progressiva primária semântica",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 16,
+"cap": 33,
+"tema": "Atrofia temporal medial: sequência e escala",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 17,
+"cap": 15,
+"tema": "Volumetria na esclerose múltipla",
+"g": "E"
+},
+{
+"p": "n2022",
+"n": 18,
+"cap": 15,
+"tema": "Mielite na neurite óptica desmielinizante",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 19,
+"cap": 15,
+"tema": "Atividade inflamatória na RM de controle",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 20,
+"cap": 15,
+"tema": "Doença associada ao anti-MOG",
+"g": "E"
+},
+{
+"p": "n2022",
+"n": 21,
+"cap": 30,
+"tema": "Encefalopatia por valproato",
+"g": "B"
+},
+{
+"p": "n2022",
+"n": 22,
+"cap": 32,
+"tema": "Lesão occipitoparietal no diabético",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 23,
+"cap": 32,
+"tema": "Hipersinal T1 nos pálidos e denteados",
+"g": "E"
+},
+{
+"p": "n2022",
+"n": 24,
+"cap": 0,
+"tema": "Gadolínio no recém-nascido",
+"g": "B"
+},
+{
+"p": "n2022",
+"n": 25,
+"cap": 36,
+"tema": "Dandy-Walker e diferenciais",
+"g": "B"
+},
+{
+"p": "n2022",
+"n": 26,
+"cap": 36,
+"tema": "Síndrome de Joubert",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 27,
+"cap": 37,
+"tema": "Malformações do desenvolvimento cortical",
+"g": "B"
+},
+{
+"p": "n2022",
+"n": 28,
+"cap": 17,
+"tema": "Gliomas pediátricos na classificação da OMS",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 29,
+"cap": 10,
+"tema": "Dissecção da artéria vertebral",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 30,
+"cap": 25,
+"tema": "Lesão expansiva do seio cavernoso",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 31,
+"cap": 15,
+"tema": "Mielite longitudinalmente extensa pós-infecciosa",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 32,
+"cap": 15,
+"tema": "Lesões corticais na esclerose múltipla",
+"g": "B"
+},
+{
+"p": "n2022",
+"n": 33,
+"cap": 37,
+"tema": "Classificação das displasias corticais focais",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 34,
+"cap": 37,
+"tema": "Tubulinopatias",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 35,
+"cap": 32,
+"tema": "Lesão do esplênio na criança",
+"g": "B"
+},
+{
+"p": "n2022",
+"n": 36,
+"cap": 32,
+"tema": "Cardiopatia congênita cianótica e encéfalo",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 37,
+"cap": 35,
+"tema": "Mielinização e tensor de difusão",
+"g": "E"
+},
+{
+"p": "n2022",
+"n": 38,
+"cap": 8,
+"tema": "Anastomoses carótido-basilares",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 39,
+"cap": 0,
+"tema": "Deposição de gadolínio",
+"g": "E"
+},
+{
+"p": "n2022",
+"n": 40,
+"cap": 0,
+"tema": "Anel de Harris (coluna cervical)",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 41,
+"cap": 36,
+"tema": "Chiari I e complicações",
+"g": "E"
+},
+{
+"p": "n2022",
+"n": 42,
+"cap": 14,
+"tema": "Infecções oportunistas medulares na aids",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 43,
+"cap": 0,
+"tema": "Massa epidural na talassemia",
+"g": "E"
+},
+{
+"p": "n2022",
+"n": 44,
+"cap": 27,
+"tema": "Opsoclonia-mioclonia e massa retroperitoneal",
+"g": "B"
+},
+{
+"p": "n2022",
+"n": 45,
+"cap": 19,
+"tema": "Cistos leptomeníngeos e hidrocefalia na criança",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 46,
+"cap": 10,
+"tema": "Vasculopatia pós-parto",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 47,
+"cap": 21,
+"tema": "Subtipos de meduloblastoma",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 48,
+"cap": 15,
+"tema": "Nistagmo pendular e desmielinização",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 49,
+"cap": 31,
+"tema": "Leucodistrofia metacromática",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 50,
+"cap": 0,
+"tema": "Diastematomielia",
+"g": "E"
+},
+{
+"p": "n2022",
+"n": 51,
+"cap": 0,
+"tema": "Regressão caudal",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 52,
+"cap": 15,
+"tema": "Neuromielite óptica",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 53,
+"cap": 15,
+"tema": "Disseminação no tempo na esclerose múltipla",
+"g": "E"
+},
+{
+"p": "n2022",
+"n": 54,
+"cap": 26,
+"tema": "Cordoma",
+"g": "E"
+},
+{
+"p": "n2022",
+"n": 55,
+"cap": 17,
+"tema": "Lesão córtico-subcortical frontal sem realce",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 56,
+"cap": 32,
+"tema": "Desmielinização osmótica pós-transplante",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 57,
+"cap": 32,
+"tema": "Núcleos lentiformes na uremia e metformina",
+"g": "B"
+},
+{
+"p": "n2022",
+"n": 58,
+"cap": 31,
+"tema": "Mancha vermelho-cereja na mácula",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 59,
+"cap": 31,
+"tema": "Calcificações e leucoencefalopatia no lactente",
+"g": "B"
+},
+{
+"p": "n2022",
+"n": 60,
+"cap": 8,
+"tema": "Território do braço posterior da cápsula interna",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 61,
+"cap": 8,
+"tema": "Síndrome de Gerstmann",
+"g": "E"
+},
+{
+"p": "n2022",
+"n": 62,
+"cap": 7,
+"tema": "Fístula dural: marcação arterial de spins e suscetibilidade",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 63,
+"cap": 6,
+"tema": "Aneurisma paraclinoide",
+"g": "E"
+},
+{
+"p": "n2022",
+"n": 64,
+"cap": 8,
+"tema": "AVC com início desconhecido",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 65,
+"cap": 25,
+"tema": "Craniofaringioma",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 66,
+"cap": 25,
+"tema": "Tumores hipofisários",
+"g": "B"
+},
+{
+"p": "n2022",
+"n": 67,
+"cap": 31,
+"tema": "Doenças mitocondriais",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 68,
+"cap": 0,
+"tema": "Doença de Ménière",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 69,
+"cap": 41,
+"tema": "Massa nasal mediana no lactente",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 70,
+"cap": 0,
+"tema": "Malformações cocleares",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 71,
+"cap": 0,
+"tema": "Leucocoria",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 72,
+"cap": 0,
+"tema": "Lesão nasossinusal cerebriforme",
+"g": "A"
+},
+{
+"p": "n2022",
+"n": 73,
+"cap": 0,
+"tema": "Infecção retrofaríngea",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 74,
+"cap": 0,
+"tema": "Cisto cervical infectado",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 75,
+"cap": 0,
+"tema": "Linfonodomegalia cervical com eosinofilia",
+"g": "C"
+},
+{
+"p": "n2022",
+"n": 76,
+"cap": 0,
+"tema": "Estadiamento do carcinoma de língua",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 77,
+"cap": 0,
+"tema": "Carcinoma de orofaringe e HPV",
+"g": "B"
+},
+{
+"p": "n2022",
+"n": 78,
+"cap": 30,
+"tema": "Intoxicações e imagem",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 79,
+"cap": 31,
+"tema": "Leucoencefalopatias do adulto",
+"g": "D"
+},
+{
+"p": "n2022",
+"n": 80,
+"cap": 34,
+"tema": "Hidrocefalia e fluxo liquórico",
+"g": "E"
+},
+{
+"p": "t2024",
+"n": 28,
+"cap": 2,
+"tema": "Coleção intracraniana na criança após trauma",
+"g": "B"
+},
+{
+"p": "t2024",
+"n": 29,
+"cap": 17,
+"tema": "Glioma no adulto",
+"g": "A"
+},
+{
+"p": "t2024",
+"n": 30,
+"cap": 33,
+"tema": "Cauda de andorinha ausente",
+"g": "D"
+},
+{
+"p": "t2024",
+"n": 31,
+"cap": 37,
+"tema": "Epilepsia de difícil controle",
+"g": "C"
+},
+{
+"p": "t2024",
+"n": 32,
+"cap": 39,
+"tema": "Von Hippel-Lindau com ataxia",
+"g": "E"
+},
+{
+"p": "t2024",
+"n": 33,
+"cap": 16,
+"tema": "Primeira crise no adulto jovem",
+"g": "D"
+},
+{
+"p": "t2024",
+"n": 34,
+"cap": 0,
+"tema": "Coluna lombar",
+"g": "E"
+},
+{
+"p": "t2024",
+"n": 35,
+"cap": 0,
+"tema": "Exame de coluna",
+"g": "A"
+},
+{
+"p": "t2024",
+"n": 43,
+"cap": 0,
+"tema": "Vaso cervical e órgão irrigado",
+"g": "D"
+},
+{
+"p": "t2024",
+"n": 57,
+"cap": 4,
+"tema": "TC de crânio sem contraste",
+"g": "B"
+},
+{
+"p": "t2025",
+"n": 1,
+"cap": 0,
+"tema": "Inversão de fluxo na artéria vertebral",
+"g": "C"
+},
+{
+"p": "t2025",
+"n": 27,
+"cap": 0,
+"tema": "Imagem ocular",
+"g": "C"
+},
+{
+"p": "t2025",
+"n": 28,
+"cap": 0,
+"tema": "Disfonia: TC cervical e laringe",
+"g": "C"
+},
+{
+"p": "t2025",
+"n": 29,
+"cap": 0,
+"tema": "Perda auditiva: osso temporal",
+"g": "E"
+},
+{
+"p": "t2025",
+"n": 30,
+"cap": 0,
+"tema": "Sialorressonância",
+"g": "E"
+},
+{
+"p": "t2025",
+"n": 41,
+"cap": 41,
+"tema": "Recém-nascido com abaulamento frontal",
+"g": "A"
+},
+{
+"p": "t2025",
+"n": 42,
+"cap": 39,
+"tema": "Manchas café com leite, angiofibromas e crises",
+"g": "A"
+},
+{
+"p": "t2025",
+"n": 44,
+"cap": 0,
+"tema": "Ultrassonografia transfontanelar: janelas",
+"g": "C"
+},
+{
+"p": "t2025",
+"n": 45,
+"cap": 12,
+"tema": "Otalgia, cefaleia e febre",
+"g": "D"
+},
+{
+"p": "t2025",
+"n": 46,
+"cap": 41,
+"tema": "Suturas cranianas na criança",
+"g": "E"
+},
+{
+"p": "t2025",
+"n": 48,
+"cap": 41,
+"tema": "Lesão óssea craniana com cefaleia",
+"g": "B"
+},
+{
+"p": "t2025",
+"n": 49,
+"cap": 8,
+"tema": "Afasia e hemiparesia súbitas",
+"g": "E"
+},
+{
+"p": "t2025",
+"n": 50,
+"cap": 33,
+"tema": "Alteração de comportamento",
+"g": "C"
+},
+{
+"p": "t2025",
+"n": 59,
+"cap": 32,
+"tema": "Hemorragia da matriz germinativa: Papile",
+"g": "A"
+}
+]
+}
