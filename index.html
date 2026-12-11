@@ -5,102 +5,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Neurorradio · Guia de estudo</title>
 <meta name="description" content="Guia de estudo de neurorradiologia acompanhando o Osborn Encéfalo: sessões diárias, podcast, questões e revisão espaçada.">
-<meta name="theme-color" content="#3b5bdb">
+<meta name="theme-color" content="#EEF2F4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0F161B" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Neurorradio">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1f24;--mut:#6b6f78;--line:#e4e2dc;--acc:#3b5bdb;--acc2:#e8ecfd;--ok:#2b8a3e;--okb:#e6f4ea;--bad:#c92a2a;--badb:#fdecec;--warn:#e67700}
-@media (prefers-color-scheme:dark){:root{--bg:#121316;--card:#1b1d22;--ink:#e8e8ea;--mut:#9a9ea8;--line:#2c2f36;--acc:#7c95ff;--acc2:#232a45;--ok:#5fcf7a;--okb:#18301f;--bad:#ff7676;--badb:#3a1c1c;--warn:#ffa94d}}
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+ --bg:#EEF2F4;--card:#FFFFFF;--soft:#E4EAEE;--ink:#13202A;--mut:#5B6873;--line:#D5DDE2;
+ --r:#D23A4E;--g:#188F63;--b:#2D5BD0;--rb:#FBE9EC;--gb:#E3F4EC;--bb:#E6ECFB;
+ --acc:var(--b);--ok:var(--g);--okb:var(--gb);--bad:var(--r);--badb:var(--rb);--warn:#B86E00;
+ --disp:"Bricolage Grotesque",system-ui,sans-serif;--txt:"Atkinson Hyperlegible",system-ui,sans-serif;
+ --rad:12px;
+}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#0F161B;--card:#172129;--soft:#1D2A33;--ink:#E6ECEF;--mut:#93A1AB;--line:#263540;
+ --r:#FF6B7D;--g:#3CCB8E;--b:#86A2FF;--rb:#3A1D24;--gb:#14301F;--bb:#1D2747;--warn:#FFB454}
+ .fatias i{opacity:.45}.fatias i.f,.fatias i.cur{opacity:1}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-.top{max-width:760px;margin:0 auto;padding:14px 16px 0}
-.top h1{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em}
-.top .sub{color:var(--mut);font-size:13px}
-.bar{height:6px;background:var(--line);border-radius:4px;margin:10px 0 0;overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--acc);width:0}
-nav{display:flex;gap:4px;max-width:760px;margin:0 auto;padding:8px 12px;overflow-x:auto}
-nav button{flex:1;border:0;background:none;color:var(--mut);font:600 14px Inter,sans-serif;padding:8px 8px;border-radius:8px;cursor:pointer;white-space:nowrap}
-nav button.on{background:var(--acc2);color:var(--acc)}
-nav .badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;line-height:18px}
-main{max-width:760px;margin:0 auto;padding:16px 16px 80px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
-.kicker{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
-h2{font-size:21px;line-height:1.3;margin:6px 0 4px;letter-spacing:-.01em}
-h3{font-size:17px;margin:18px 0 6px}
-.mut{color:var(--mut);font-size:14px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--txt);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+header{padding:calc(14px + env(safe-area-inset-top)) 0 10px;background:var(--bg)}
+.top{max-width:720px;margin:0 auto;padding:0 18px}
+.top h1{margin:0;font:750 22px/1.1 var(--disp);letter-spacing:-.02em}
+.top .sub{color:var(--mut);font-size:14px;margin-top:2px}
+.fatias{display:flex;gap:1px;height:22px;align-items:flex-end;margin-top:12px}
+.fatias i{flex:1;min-width:0;height:10px;border-radius:1px;background:currentColor;opacity:.32}
+.fatias i.a{color:var(--g)}.fatias i.l{color:var(--b)}.fatias i.r{color:var(--r)}
+.fatias i.f{opacity:1;height:15px}
+.fatias i.cur{opacity:1;height:22px;color:var(--ink)}
+.legenda{display:flex;gap:14px;font-size:12.5px;color:var(--mut);margin-top:6px}
+.legenda span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;background:currentColor;vertical-align:0}
+.legenda .a{color:var(--g)}.legenda .l{color:var(--b)}.legenda .r{color:var(--r)}
+.legenda b{font-weight:400;color:var(--mut)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:2px;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{position:relative;flex:1;max-width:120px;border:0;background:none;color:var(--mut);font:500 12px/1.2 var(--txt);padding:6px 2px 4px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--ink)}
+nav button.on svg{stroke-width:2.3}
+nav button.on::after{content:"";position:absolute;top:-7px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--ink)}
+nav .badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;padding:0 5px;border-radius:9px;background:var(--r);color:#fff;font:700 11px/18px var(--txt)}
+main{max-width:720px;margin:0 auto;padding:8px 18px calc(96px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border-radius:var(--rad);padding:20px;margin-bottom:16px}
+.kicker{font:650 18px/1.25 var(--disp);letter-spacing:-.01em;color:var(--ink);margin-bottom:10px}
+h2{font:750 28px/1.12 var(--disp);letter-spacing:-.025em;margin:4px 0 6px}
+h3{font:650 17px/1.3 var(--disp);margin:26px 0 8px}
+.mut{color:var(--mut);font-size:15px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;padding:10px 14px;border-radius:10px;cursor:pointer}
-.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
-.btn.bad{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px var(--txt);padding:11px 16px;border-radius:999px;cursor:pointer}
+.btn.p{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.ok{background:var(--gb);border-color:var(--g);color:var(--g)}
+.btn.bad{background:var(--rb);border-color:var(--r);color:var(--r)}
 .btn:disabled{opacity:.5;cursor:default}
-input[type=email]{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-.resumo{font-size:15.5px}
+input[type=email]{width:100%;font:17px var(--txt);padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+/* sessão do dia */
+.hero{padding:6px 2px 18px}
+.hero .quando{font-size:15px;color:var(--mut);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tipo{display:inline-flex;align-items:center;gap:6px;font:700 13px/1 var(--txt);padding:5px 10px 5px 8px;border-radius:999px}
+.tipo::before{content:"";width:8px;height:8px;border-radius:2px;background:currentColor}
+.tipo.a{color:var(--g);background:var(--gb)}.tipo.l{color:var(--b);background:var(--bb)}.tipo.r{color:var(--r);background:var(--rb)}
+.hero h2{margin-top:10px}
+.hero .parte{color:var(--mut);font-size:15px}
+.ler{display:flex;gap:14px;align-items:center;margin-top:16px;padding:14px 16px;background:var(--card);border-radius:var(--rad);border-left:4px solid var(--ink)}
+.ler svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ler b{display:block;font:650 19px/1.2 var(--disp)}
+.ler span{color:var(--mut);font-size:14px}
+.note{font-size:14px;color:var(--mut);text-align:center;margin:0 0 10px}
+/* podcast: bloco escuro, como um negatoscópio desligado */
+.pod{background:var(--ink);color:var(--bg)}
+.pod .kicker{color:var(--bg);display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.pod .kicker small{font:400 14px var(--txt);opacity:.7}
+.pod .ptit{font-size:16px;opacity:.85;margin:-4px 0 14px}
+.pod .btn{background:transparent;border-color:color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg)}
+.pod .btn.p{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.pod .mut,.pod .note{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.pod details summary{color:var(--bg)}
+.pod .pl{color:var(--bg)}
+.pod .pl.on{background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.pod select.btn option{color:#13202A}
+.pod audio{color-scheme:dark}
+@media (prefers-color-scheme:dark){.pod audio{color-scheme:light}}
+.resumo{font-size:17px}
 .resumo ul{padding-left:20px;margin:6px 0}
-.resumo li{margin:3px 0}
-.resumo p{margin:8px 0}
-.resumo h4{font-size:15px;margin:16px 0 4px;color:var(--acc)}
-.box{background:var(--acc2);border-radius:10px;padding:10px 14px;margin:10px 0}
-.q{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.resumo li{margin:4px 0}
+.resumo p{margin:10px 0}
+.resumo h4{font:650 18px/1.3 var(--disp);letter-spacing:-.01em;margin:24px 0 6px}
+.resumo h4:first-of-type{margin-top:6px}
+.box{background:var(--soft);border-radius:10px;padding:12px 16px;margin:12px 0}
+.q{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
 .q:first-child{border-top:0;margin-top:0;padding-top:0}
-.qtag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
-.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px/1.4 Inter,sans-serif;padding:10px 12px;border-radius:10px;margin:6px 0;cursor:pointer}
-.opt.ok{border-color:var(--ok);background:var(--okb)}
-.opt.bad{border-color:var(--bad);background:var(--badb)}
-.exp{margin-top:8px;font-size:14.5px;padding:10px 12px;border-left:3px solid var(--acc);background:var(--acc2);border-radius:0 8px 8px 0}
-.day{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.qtag{font-size:13.5px;color:var(--mut)}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px/1.45 var(--txt);padding:12px 14px;border-radius:10px;margin:8px 0;cursor:pointer}
+.opt.ok{border-color:var(--g);background:var(--gb)}
+.opt.bad{border-color:var(--r);background:var(--rb)}
+.exp{margin-top:10px;font-size:16px;padding:12px 14px;border-left:3px solid var(--b);background:var(--soft);border-radius:0 10px 10px 0}
+.day{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
 .day:last-child{border-bottom:0}
-.day .d{min-width:62px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
-.day .t{flex:1;font-size:14.5px}
-.day.today{background:var(--acc2);margin:0 -10px;padding:10px;border-radius:8px}
-.day.done .t{color:var(--mut);text-decoration:line-through}
-.chk{width:22px;height:22px;accent-color:var(--acc);flex:none;margin-top:2px}
-.pill{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--line);color:var(--mut)}
-.pill.r{background:var(--acc2);color:var(--acc)}
-.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
-.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
-.stat span{font-size:12px;color:var(--mut)}
-.capbar{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:6px 0}
+.day .d{min-width:66px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.day .t{flex:1;font-size:15.5px}
+.day.today{background:var(--soft);margin:0 -12px;padding:11px 12px;border-radius:10px}
+.day.done .t{color:var(--mut)}
+.chk{width:22px;height:22px;accent-color:var(--ink);flex:none;margin-top:2px}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--soft);color:var(--mut)}
+.pill.r{background:var(--rb);color:var(--r)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat div{background:var(--card);border-radius:var(--rad);padding:14px}
+.stat b{display:block;font:750 26px/1.1 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mut)}
+.capbar{display:flex;align-items:center;gap:10px;font-size:15px;margin:8px 0}
 .capbar .n{min-width:220px;flex:1}
-.capbar .b{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden;max-width:180px}
-.capbar .b i{display:block;height:100%;background:var(--ok)}
-.lk{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--acc);text-decoration:none;font-weight:500;font-size:15px}.lk:last-of-type{border-bottom:0}
+.capbar .b{flex:1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden;max-width:180px}
+.capbar .b i{display:block;height:100%;background:var(--g)}
+.lk{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--b);text-decoration:none;font-weight:700;font-size:16px}.lk:last-of-type{border-bottom:0}
+.lk span{display:block;font-weight:400}
 .fig svg text{fill:currentColor}
-.note{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
-details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--acc)}
-.pl{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:15px/1.5 Inter,sans-serif;padding:6px 8px;border-radius:8px;cursor:pointer;margin:2px 0}
-.pl.on{background:var(--acc2)}
-select.btn{padding:9px 8px}
-.pod .row .btn{min-width:44px}
-audio{width:100%;margin:6px 0}
-#aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:14px;z-index:9;max-width:90vw}
-@media (max-width:560px){.capbar .n{min-width:0}.stat b{font-size:19px}}
+details summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--b)}
+.pl{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:16px/1.55 var(--txt);padding:7px 8px;border-radius:8px;cursor:pointer;margin:2px 0}
+.pl.on{background:var(--soft)}
+select.btn{padding:10px 10px}
+.pod .row{gap:6px;flex-wrap:nowrap}.pod .row .btn{min-width:44px;padding:10px 12px;white-space:nowrap}.pod .row .btn.p{flex:1}.pod select.btn{flex:0 0 72px;width:72px;padding:10px 6px}
+audio{width:100%;margin:2px 0 8px}
+.concluir{display:block;width:100%;padding:15px;font-size:16px}
+#aviso{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-size:15px;z-index:9;max-width:90vw}
+@media (max-width:560px){.capbar .n{min-width:0}.stat b{font-size:22px}h2{font-size:26px}}
+@media (min-width:760px){nav{top:auto}}
 </style>
 <script src="config.js"></script>
 </head>
 <body>
 <header>
  <div class="top">
-  <h1>Neurorradio · Osborn Encéfalo</h1>
-  <div class="sub" id="sub">Guia de estudo · seg–sex · 30–60 min</div>
-  <div class="bar"><i id="pbar"></i></div>
+  <h1>Neurorradio</h1>
+  <div class="sub" id="sub">Guia de estudo do Osborn Encéfalo</div>
+  <div class="fatias" id="fatias" aria-hidden="true"></div>
+  <div class="legenda"><span class="a">anatomia</span><span class="l">leitura</span><span class="r">revisão</span><b id="legtot"></b></div>
  </div>
- <nav id="nav">
-  <button data-v="hoje" class="on">Hoje</button>
-  <button data-v="revisao">Revisão<span class="badge" id="due" hidden></span></button>
-  <button data-v="cronograma">Cronograma</button>
-  <button data-v="progresso">Progresso</button>
-  <button data-v="conta" id="navConta" aria-label="Conta" style="flex:0">👤</button>
- </nav>
 </header>
+<nav id="nav" aria-label="Seções">
+ <button data-v="hoje" class="on"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><span>Hoje</span></button>
+ <button data-v="revisao"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg><span>Revisão</span><span class="badge" id="due" hidden></span></button>
+ <button data-v="cronograma"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Cronograma</span></button>
+ <button data-v="progresso"><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20v-9M20 20V4"/></svg><span>Progresso</span></button>
+ <button data-v="conta" id="navConta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg><span id="navContaTxt">Conta</span></button>
+</nav>
 <main id="main"><div class="card"><p class="mut">Carregando…</p></div></main>
 <div id="aviso" hidden></div>
 <script>
@@ -216,7 +270,7 @@ function estadoResp(q){
 function questaoHTML(q,ctx){
   const tag={mc:'Múltipla escolha',caso:'Caso clínico',flash:'Flashcard'}[q.tipo]||'Questão';
   const r=estadoResp(q);
-  let h=`<div class="q"><div class="qtag">${tag}${q.cap?' · Cap. '+esc(q.cap):''}</div><div style="margin:6px 0 4px;font-weight:500">${md(q.enunciado)}</div>`;
+  let h=`<div class="q"><div class="qtag">${tag}${q.cap?', capítulo '+esc(q.cap):''}</div><div style="margin:6px 0 4px;font-weight:500">${md(q.enunciado)}</div>`;
   if(q.tipo==='mc'){
     const ri=r&&typeof r.i==='number'?r.i:null;
     (q.opcoes||[]).forEach((o,i)=>{let c='opt';if(ri!==null){if(i===q.correta)c+=' ok';else if(i===ri)c+=' bad'}
@@ -245,14 +299,14 @@ function podFalas(d){const p=cache[d]&&cache[d].podcast;return p&&Array.isArray(
 function selRate(){return `<select id="podrate" class="btn" aria-label="Velocidade">${RATES.map(r=>`<option value="${r}" ${r===POD.rate?'selected':''}>${String(r).replace('.',',')}×</option>`).join('')}</select>`}
 function podHTML(d,p){
   const f=podFalas(d),a=AUDIO[d]&&urlSegura(AUDIO[d].url);
-  let h=`<div class="card pod" id="podcard" data-date="${esc(d)}"><div class="kicker">🎧 Podcast da sessão${p.duracao?' · '+esc(p.duracao):''}</div>`;
-  if(p.titulo)h+=`<div style="font-weight:600;margin:4px 0 8px">${esc(p.titulo)}</div>`;
+  let h=`<div class="card pod" id="podcard" data-date="${esc(d)}"><div class="kicker"><span>Podcast</span>${p.duracao?'<small>'+esc(p.duracao.replace('~','cerca de '))+'</small>':''}</div>`;
+  if(p.titulo)h+=`<div class="ptit">${esc(p.titulo)}</div>`;
   if(a){
     h+=`<audio id="podaudio" controls preload="metadata" src="${esc(a)}"></audio><div class="row" style="justify-content:space-between"><span class="mut">Velocidade</span>${selRate()}</div>`;
   }else if(window.speechSynthesis){
-    h+=`<div class="row"><button class="btn p" data-pod="play" id="podplay">▶ Ouvir</button><button class="btn" data-pod="prev" aria-label="Fala anterior">⏮</button><button class="btn" data-pod="next" aria-label="Próxima fala">⏭</button><button class="btn" data-pod="stop" aria-label="Parar">■</button>${selRate()}</div><div class="mut" id="podnow" style="margin-top:6px"></div><div class="note" style="text-align:left">O áudio com voz neural deste episódio ainda está sendo gerado; por enquanto toca com a voz do aparelho.</div>`;
+    h+=`<div class="row"><button class="btn p" data-pod="play" id="podplay">▶ Ouvir</button><button class="btn" data-pod="prev" aria-label="Fala anterior">⏮</button><button class="btn" data-pod="next" aria-label="Próxima fala">⏭</button><button class="btn" data-pod="stop" aria-label="Parar">■</button>${selRate()}</div><div class="mut" id="podnow" style="margin-top:6px"></div><div class="note" style="text-align:left;margin-top:8px">Tocando com a voz do aparelho enquanto o áudio gravado deste episódio não fica pronto.</div>`;
   }else h+=`<p class="mut">O áudio não está disponível neste aparelho; a transcrição está abaixo.</p>`;
-  h+=`<details ${a||window.speechSynthesis?'':'open'}><summary>Transcrição${a?'':' (toque numa fala para ouvir dali)'}</summary><div style="margin-top:8px">${f.map((x,i)=>{const v=PVOZ[x.voz]||PVOZ.a;return a?`<p style="margin:6px 0"><b style="color:${v.cor}">${v.nome}:</b> ${esc(x.texto)}</p>`:`<button class="pl" data-pl="${i}"><b style="color:${v.cor}">${v.nome}:</b> ${esc(x.texto)}</button>`}).join('')}</div></details></div>`;
+  h+=`<details ${a||window.speechSynthesis?'':'open'}><summary>Transcrição</summary>${a?'':'<p class="mut" style="margin:6px 0 0">Toque numa fala para ouvir a partir dela.</p>'}<div style="margin-top:8px">${f.map((x,i)=>{const v=PVOZ[x.voz]||PVOZ.a;return a?`<p style="margin:6px 0"><b style="color:${v.cor}">${v.nome}:</b> ${esc(x.texto)}</p>`:`<button class="pl" data-pl="${i}"><b style="color:${v.cor}">${v.nome}:</b> ${esc(x.texto)}</button>`}).join('')}</div></details></div>`;
   return h;
 }
 function updPod(){
@@ -261,7 +315,7 @@ function updPod(){
   const mine=POD.date===c.dataset.date,st=mine?POD.state:'idle';
   const b=document.getElementById('podplay');if(b)b.textContent=st==='speaking'?'❚❚ Pausar':st==='paused'?'▶ Continuar':'▶ Ouvir';
   const n=document.getElementById('podnow'),tot=podFalas(c.dataset.date).length;
-  if(n)n.textContent=mine&&POD.line>=0&&st!=='idle'?`Fala ${POD.line+1} de ${tot}`:`${tot} falas`;
+  if(n)n.textContent=mine&&POD.line>=0&&st!=='idle'?`Fala ${POD.line+1} de ${tot}`:'';
   c.querySelectorAll('.pl').forEach(el=>el.classList.toggle('on',mine&&st!=='idle'&&+el.dataset.pl===POD.line));
 }
 let webVozes=[];
@@ -303,33 +357,34 @@ function vHoje(){
   carregaSessao(d.data);
   const s=cache[d.data];
   let h='';
-  if(aberta)h+=`<div class="row" style="margin:0 0 10px"><button class="btn" data-fechar="1">← Voltar para a sessão atual</button></div>`;
+  if(aberta)h+=`<div class="row" style="margin:0 0 10px"><button class="btn" data-fechar="1">Voltar para a sessão atual</button></div>`;
   if(!Object.keys(estado.feitos).length&&!aberta)h+=`<div class="card"><div class="kicker">Bem-vindo</div><p style="margin:6px 0">O guia começa pela anatomia (fase 0) e segue o Osborn capítulo a capítulo. Se você já leu uma parte, marque as sessões no <b>Cronograma</b>, e o app abre a próxima.</p>${sb&&!usuario?'<p class="mut" style="margin:0">Entre na aba <b>Conta</b> para salvar o progresso na nuvem.</p>':''}</div>`;
   if(d.data<hj&&!feito(d.data))h+=`<div class="note" style="margin:0 0 10px">Sessão prevista para ${fmt(d.data)}</div>`;
-  if(d.data>hj)h+=`<div class="note" style="margin:0 0 10px">⏩ Sessão adiantada — prevista para ${fmt(d.data)}</div>`;
-  h+=`<div class="card"><div class="kicker">Dia ${d.n} de ${DIAS.filter(x=>x.tipo!=='folga').length} · ${fmt(d.data)}</div><h2>${esc(d.titulo)}</h2>`;
-  if(d.parte)h+=`<div class="mut">${esc(d.parte)}</div>`;
-  if(d.paginas)h+=`<div class="box">📖 Ler no Osborn: <b>${esc(d.paginas)}</b></div>`;
-  if(!s){h+=`<p class="mut">${DISP.has(d.data)?'Carregando…':'Esta sessão ainda não foi publicada. As sessões novas saem toda noite de segunda a sexta.'}</p></div>`;return h+revResumo()}
-  h+=`<div class="mut">⏱ ${esc(s.tempo||'~45 min')}</div></div>`;
+  if(d.data>hj)h+=`<div class="note" style="margin:0 0 10px">Sessão adiantada, prevista para ${fmt(d.data)}</div>`;
+  const dataLonga=new Date(d.data+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  h+=`<section class="hero"><div class="quando"><span class="tipo ${TCLS[d.tipo]||'l'}">${TNOME[d.tipo]||'Sessão'}</span><span>Sessão ${d.n} de ${DIAS.filter(x=>x.tipo!=='folga').length}, ${esc(dataLonga)}</span></div><h2>${esc(d.titulo.replace(/^Cap\. \d+ — /,''))}</h2>`;
+  if(d.parte)h+=`<div class="parte">${esc(d.parte)}</div>`;
+  if(d.paginas)h+=`<div class="ler"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><div><b>${/^p\./.test(d.paginas)?'Osborn, '+esc(d.paginas):esc(d.paginas)}</b><span>${d.caps&&d.caps.length?'Capítulo '+d.caps.join(' e ')+(s&&s.tempo?', ':''):''}${s&&s.tempo?esc(s.tempo.replace(/\s*\(.*\)/,'')):''}</span></div></div>`;
+  if(!s){h+=`<p class="mut" style="margin-top:14px">${DISP.has(d.data)?'Carregando…':'Esta sessão ainda não foi publicada. As sessões novas saem toda noite, de segunda a sexta.'}</p></section>`;return h+revResumo()}
+  h+=`</section>`;
   if(s.podcast&&Array.isArray(s.podcast.falas)&&s.podcast.falas.length)h+=podHTML(d.data,s.podcast);
-  if(s.resumo)h+=`<div class="card resumo"><div class="kicker">Revisão do dia</div>${md(s.resumo)}</div>`;
+  if(s.resumo)h+=`<div class="card resumo"><div class="kicker">Resumo</div>${md(s.resumo)}</div>`;
   if(Array.isArray(s.figuras)&&s.figuras.length)h+=`<div class="card"><div class="kicker">Esquemas</div>${s.figuras.map(f=>`<figure style="margin:14px 0">${f.titulo?`<div style="font-weight:600;margin-bottom:6px">${esc(f.titulo)}</div>`:''}<div class="fig">${svgSeguro(f.svg||'')}</div>${f.legenda?`<figcaption class="mut" style="margin-top:6px">${md(f.legenda)}</figcaption>`:''}</figure>`).join('')}</div>`;
-  if(Array.isArray(s.links)&&s.links.length)h+=`<div class="card"><div class="kicker">Ver imagens de casos reais</div>${s.links.map(l=>{const u=urlSegura(l.url);return u?`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">🖼 ${esc(l.titulo)}<span class="mut">${l.nota?' · '+esc(l.nota):''} · ${esc(new URL(u).hostname.replace('www.',''))}</span></a>`:''}).join('')}</div>`;
-  if(s.atualizacoes)h+=`<div class="card resumo"><div class="kicker">Atualizações da literatura</div>${md(s.atualizacoes)}</div>`;
+  if(Array.isArray(s.links)&&s.links.length)h+=`<div class="card"><div class="kicker">Casos reais para ver</div>${s.links.map(l=>{const u=urlSegura(l.url);return u?`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">🖼 ${esc(l.titulo)}<span class="mut">${l.nota?esc(l.nota)+', ':''}${esc(new URL(u).hostname.replace('www.',''))}</span></a>`:''}).join('')}</div>`;
+  if(s.atualizacoes)h+=`<div class="card resumo"><div class="kicker">O que mudou desde o livro</div>${md(s.atualizacoes)}</div>`;
   const qs=s.questoes||[];
-  if(qs.length)h+=`<div class="card"><div class="kicker">Questões do dia (${qs.length})</div>${qs.map(q=>questaoHTML(q,'dia')).join('')}</div>`;
+  if(qs.length)h+=`<div class="card"><div class="kicker">Questões do dia <span class="mut">(${qs.length})</span></div>${qs.map(q=>questaoHTML(q,'dia')).join('')}</div>`;
   if(s.referencias)h+=`<div class="card"><details><summary>Referências</summary><div class="resumo" style="margin-top:8px">${md(s.referencias)}</div></details></div>`;
   h+=revResumo();
-  h+=`<div class="row" style="justify-content:center"><button class="btn ${feito(d.data)?'':'p'}" data-feito="${d.data}">${feito(d.data)?'✓ Sessão concluída (desfazer)':'Concluir sessão'}</button></div>`;
+  h+=`<div class="row" style="justify-content:center"><button class="btn concluir ${feito(d.data)?'':'p'}" data-feito="${d.data}">${feito(d.data)?'✓ Sessão concluída (desfazer)':'Concluir sessão'}</button></div>`;
   return h;
 }
-function revResumo(){const n=nDevidas();return n?`<div class="card"><div class="row" style="justify-content:space-between"><div><div class="kicker">Revisão espaçada</div><div>${n} questões de dias anteriores para hoje</div></div><button class="btn p" data-go="revisao">Revisar</button></div></div>`:''}
+function revResumo(){const n=nDevidas();return n?`<div class="card"><div class="row" style="justify-content:space-between"><div><div class="kicker" style="margin-bottom:2px">Revisão espaçada</div><div class="mut">${n} ${n===1?'questão volta':'questões voltam'} hoje</div></div><button class="btn p" data-go="revisao">Revisar</button></div></div>`:''}
 function vRevisao(){
   const qs=devidas();
   if(!nDevidas()&&!qs.length)return `<div class="card"><h2>Nada para revisar hoje</h2><p class="mut">As questões que você responde voltam aqui em intervalos crescentes; as que você erra voltam no dia seguinte.</p></div>`;
   if(!qs.length)return `<div class="card"><p class="mut">Carregando questões…</p></div>`;
-  return `<div class="card"><div class="kicker">Revisão espaçada · ${qs.length} questões</div>${qs.map(q=>questaoHTML(q,'rev')).join('')}</div>`;
+  return `<div class="card"><div class="kicker">Revisão espaçada <span class="mut">(${qs.length})</span></div>${qs.map(q=>questaoHTML(q,'rev')).join('')}</div>`;
 }
 function vCronograma(){
   let out='',parte='';const atual=sessaoDoDia().data;
@@ -341,7 +396,7 @@ function vCronograma(){
     out+=`<div class="${cls.join(' ')}" ${d.data===atual?'id="hojeRow"':''}><input type="checkbox" class="chk" data-chk="${d.data}" ${feito(d.data)?'checked':''} aria-label="Concluído"><div class="d">${fmt(d.data)}</div><div class="t">${d.tipo==='revisao'?'<span class="pill r">Revisão</span> ':''}${esc(d.titulo)}${d.paginas?` <span class="mut">· ${esc(d.paginas)}</span>`:''}${DISP.has(d.data)?` <button class="btn" style="padding:3px 10px;font-size:12px" data-abrir="${d.data}">Abrir</button>`:''}</div></div>`;
   }
   const ult=DIAS[DIAS.length-1];
-  return `<div class="card"><div class="row" style="justify-content:space-between"><div class="kicker">${DIAS.filter(x=>x.tipo!=='folga').length} sessões · término ${fmt(ult.data)}/${ult.data.slice(0,4)}</div><button class="btn" id="irHoje">Ir para a atual</button></div><p class="mut">As datas são uma sugestão de ritmo. Marque o que já estudou; a aba Hoje abre sempre a primeira sessão não concluída.</p>${out}</div>`;
+  return `<div class="card"><div class="row" style="justify-content:space-between"><div class="kicker" style="margin:0">${DIAS.filter(x=>x.tipo!=='folga').length} sessões até ${new Date(ult.data+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})}</div><button class="btn" id="irHoje">Ir para a atual</button></div><p class="mut">As datas são uma sugestão de ritmo. Marque o que já estudou; a aba Hoje abre sempre a primeira sessão não concluída.</p>${out}</div>`;
 }
 function vProgresso(){
   const tot=DIAS.filter(x=>x.tipo!=='folga').length,f=DIAS.filter(x=>x.tipo!=='folga'&&feito(x.data)).length;
@@ -359,14 +414,16 @@ function vConta(){
   if(!usuario)return `<div class="card"><div class="kicker">Entrar</div><p>Entre com seu e-mail para salvar o progresso na nuvem e usar em vários aparelhos. Você recebe um link de acesso; não há senha.</p><form id="flogin"><input type="email" id="email" required placeholder="seu@email.com" autocomplete="email"><div class="row" style="margin-top:10px"><button class="btn p" type="submit">Enviar link de acesso</button></div></form><p class="mut" id="lmsg"></p><p class="mut" style="font-size:13px">Guardamos só o seu e-mail e o seu progresso de estudo, usados apenas para sincronizar o app. Para apagar sua conta e seus dados, peça ao administrador do site.</p></div>`;
   return `<div class="card"><div class="kicker">Conta</div><p>Conectado como <b>${esc(usuario.email||'')}</b>.</p><p class="mut">${esc(syncMsg||'O progresso é sincronizado automaticamente.')}</p><div class="row"><button class="btn" data-sync="1">Sincronizar agora</button><button class="btn" data-sair="1">Sair</button></div></div>`;
 }
+const TCLS={anatomia:'a',leitura:'l',revisao:'r'},TNOME={anatomia:'Anatomia',leitura:'Leitura',revisao:'Revisão'};
+function fatiasHTML(){const cur=sessaoDoDia().data;return DIAS.filter(d=>d.tipo!=='folga').map(d=>`<i class="${TCLS[d.tipo]||'l'}${feito(d.data)?' f':''}${d.data===cur?' cur':''}"></i>`).join('')}
 function render(){
   if(!DIAS.length)return;
   const y=window.scrollY;
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
   const tot=DIAS.filter(x=>x.tipo!=='folga').length,f=DIAS.filter(x=>x.tipo!=='folga'&&feito(x.data)).length;
-  $('#pbar').style.width=(100*f/tot)+'%';
-  $('#sub').textContent=`${f} de ${tot} sessões · ${paginasLidas()} páginas lidas`;
-  $('#navConta').textContent=usuario?'👤✓':'👤';
+  $('#fatias').innerHTML=fatiasHTML();
+  $('#sub').textContent=f?`${f} de ${tot} sessões concluídas, ${paginasLidas()} páginas lidas`:'Guia de estudo do Osborn Encéfalo, em 239 sessões';
+  $('#navContaTxt').textContent=usuario?'Conectado':'Conta';
   $('#main').innerHTML={hoje:vHoje,revisao:vRevisao,cronograma:vCronograma,progresso:vProgresso,conta:vConta}[view]();
   const n=nDevidas(),b=$('#due');b.hidden=!n;b.textContent=n;
   updPod();
