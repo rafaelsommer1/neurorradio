@@ -1,0 +1,44 @@
+name: Gerar áudio dos podcasts
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/sessoes/**"]
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Máximo de episódios nesta execução"
+        default: "10"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: podcast
+  cancel-in-progress: false
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Gerar MP3
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          VOZ_A: ${{ vars.VOZ_A }}
+          VOZ_B: ${{ vars.VOZ_B }}
+          MAX_EPISODIOS: ${{ github.event.inputs.max || '10' }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/gerar_audio.py
+      - name: Salvar data/audio.json
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/audio.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Áudio dos podcasts"
+          git pull --rebase origin main && git push
