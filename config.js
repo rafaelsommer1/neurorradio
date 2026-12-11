@@ -1,6 +1,6 @@
-// Preencha para ativar o login (Supabase). Vazio = progresso salvo só no aparelho.
-// A chave "anon" é pública por definição; a segurança vem das regras (RLS) do banco.
+// Login (Supabase). A chave "publishable" é pública por definição;
+// a segurança vem das regras (RLS) da tabela "estado".
 window.NEURO_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseUrl: 'https://dspbmjqzmndipzfavcpl.supabase.co',
+  supabaseAnonKey: 'sb_publishable_E286KJ0OqhDVmWECUOhbxg_Q-Uww90x'
 };
