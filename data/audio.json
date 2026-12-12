@@ -1,4 +1,31 @@
 {
+ "2026-11-16": {
+  "dur": 716,
+  "hash": "5d41b67554298a88",
+  "url": "https://github.com/rafaelsommer1/neurorradio/releases/download/audio/2026-11-16.mp3?h=5d41b67554298a88",
+  "vozes": [
+   "pt-BR-Chirp3-HD-Kore",
+   "pt-BR-Chirp3-HD-Charon"
+  ]
+ },
+ "2026-11-17": {
+  "dur": 734,
+  "hash": "d789c7b610e2f0fa",
+  "url": "https://github.com/rafaelsommer1/neurorradio/releases/download/audio/2026-11-17.mp3?h=d789c7b610e2f0fa",
+  "vozes": [
+   "pt-BR-Chirp3-HD-Kore",
+   "pt-BR-Chirp3-HD-Charon"
+  ]
+ },
+ "2026-11-18": {
+  "dur": 724,
+  "hash": "a65bf9b196d3ee17",
+  "url": "https://github.com/rafaelsommer1/neurorradio/releases/download/audio/2026-11-18.mp3?h=a65bf9b196d3ee17",
+  "vozes": [
+   "pt-BR-Chirp3-HD-Kore",
+   "pt-BR-Chirp3-HD-Charon"
+  ]
+ },
  "2026-12-11": {
   "dur": 622,
   "hash": "5ae626112028c2d1",
@@ -503,6 +530,24 @@
    "pt-BR-Chirp3-HD-Charon"
   ]
  },
+ "2027-03-22": {
+  "dur": 755,
+  "hash": "619710e2000c234d",
+  "url": "https://github.com/rafaelsommer1/neurorradio/releases/download/audio/2027-03-22.mp3?h=619710e2000c234d",
+  "vozes": [
+   "pt-BR-Chirp3-HD-Kore",
+   "pt-BR-Chirp3-HD-Charon"
+  ]
+ },
+ "2027-03-23": {
+  "dur": 772,
+  "hash": "cf466fc69eaea01c",
+  "url": "https://github.com/rafaelsommer1/neurorradio/releases/download/audio/2027-03-23.mp3?h=cf466fc69eaea01c",
+  "vozes": [
+   "pt-BR-Chirp3-HD-Kore",
+   "pt-BR-Chirp3-HD-Charon"
+  ]
+ },
  "2027-04-19": {
   "dur": 728,
   "hash": "fb0fd2bcaa1f692b",
@@ -539,8 +584,53 @@
    "pt-BR-Chirp3-HD-Charon"
   ]
  },
+ "2027-04-23": {
+  "dur": 743,
+  "hash": "b07b23359ea19851",
+  "url": "https://github.com/rafaelsommer1/neurorradio/releases/download/audio/2027-04-23.mp3?h=b07b23359ea19851",
+  "vozes": [
+   "pt-BR-Chirp3-HD-Kore",
+   "pt-BR-Chirp3-HD-Charon"
+  ]
+ },
+ "2027-04-26": {
+  "dur": 714,
+  "hash": "866d79d82920a52d",
+  "url": "https://github.com/rafaelsommer1/neurorradio/releases/download/audio/2027-04-26.mp3?h=866d79d82920a52d",
+  "vozes": [
+   "pt-BR-Chirp3-HD-Kore",
+   "pt-BR-Chirp3-HD-Charon"
+  ]
+ },
+ "2027-04-27": {
+  "dur": 733,
+  "hash": "cf9273a6daa9f244",
+  "url": "https://github.com/rafaelsommer1/neurorradio/releases/download/audio/2027-04-27.mp3?h=cf9273a6daa9f244",
+  "vozes": [
+   "pt-BR-Chirp3-HD-Kore",
+   "pt-BR-Chirp3-HD-Charon"
+  ]
+ },
+ "2027-04-28": {
+  "dur": 707,
+  "hash": "5645af6963c06f23",
+  "url": "https://github.com/rafaelsommer1/neurorradio/releases/download/audio/2027-04-28.mp3?h=5645af6963c06f23",
+  "vozes": [
+   "pt-BR-Chirp3-HD-Kore",
+   "pt-BR-Chirp3-HD-Charon"
+  ]
+ },
+ "2027-04-29": {
+  "dur": 694,
+  "hash": "24235eda8f7cc1af",
+  "url": "https://github.com/rafaelsommer1/neurorradio/releases/download/audio/2027-04-29.mp3?h=24235eda8f7cc1af",
+  "vozes": [
+   "pt-BR-Chirp3-HD-Kore",
+   "pt-BR-Chirp3-HD-Charon"
+  ]
+ },
  "_uso": {
-  "caracteres": 497499,
+  "caracteres": 596956,
   "mes": "2026-12"
  }
 }
