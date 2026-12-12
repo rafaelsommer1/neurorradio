@@ -10,6 +10,7 @@ Variáveis de ambiente:
   GOOGLE_TTS_API_KEY  (segredo do repositório; obrigatório)
   VOZ_A, VOZ_B        (opcional; nomes de voz do Google, ex.: pt-BR-Chirp3-HD-Kore)
   MAX_EPISODIOS       (opcional; padrão 10 por execução)
+  MAX_CARACTERES_MES  (opcional; padrão 900000, abaixo da cota gratuita de 1 milhão das vozes Chirp 3 HD)
   GITHUB_REPOSITORY, GH_TOKEN (fornecidos pelo Actions)
 """
 import base64
@@ -101,6 +102,8 @@ def main():
         return
     repo = os.environ["GITHUB_REPOSITORY"]
     maximo = int(os.environ.get("MAX_EPISODIOS") or 10)
+    teto_mes = int(os.environ.get("MAX_CARACTERES_MES") or 900000)
+    mes = time.strftime("%Y-%m", time.gmtime())
     mapa_p = DADOS / "audio.json"
     mapa = json.loads(mapa_p.read_text()) if mapa_p.exists() else {}
 
@@ -121,8 +124,15 @@ def main():
             continue
         pendentes.append((arq.stem, falas, h))
 
-    print(f"{len(pendentes)} episódios pendentes; gerando até {maximo}.")
+    uso = mapa.get("_uso", {})
+    if uso.get("mes") != mes:
+        uso = {"mes": mes, "caracteres": 0}
+    print(f"{len(pendentes)} episódios pendentes; gerando até {maximo}. Uso em {mes}: {uso['caracteres']} de {teto_mes} caracteres.")
     for data, falas, h in pendentes[:maximo]:
+        n_car = sum(len(f["texto"]) for f in falas)
+        if uso["caracteres"] + n_car > teto_mes:
+            print(f"Teto mensal atingido ({uso['caracteres']} caracteres); os demais episódios ficam para o próximo mês.")
+            break
         with tempfile.TemporaryDirectory() as tmp:
             mp3 = Path(tmp) / f"{data}.mp3"
             print(f"→ {data}: {len(falas)} falas, {sum(len(f['texto']) for f in falas)} caracteres")
@@ -134,6 +144,8 @@ def main():
                 "hash": h,
                 "vozes": [voz_ok.get("a"), voz_ok.get("b")],
             }
+            uso["caracteres"] += n_car
+            mapa["_uso"] = uso
             mapa_p.write_text(json.dumps(mapa, ensure_ascii=False, indent=1, sort_keys=True))
             feitos += 1
     print(f"Pronto: {feitos} episódios gerados.")
